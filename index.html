@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Amazon US · FBA / FBM 利润与广告计算器</title>
+<style>
+:root{--bg:#f5f7fa;--surface:#fff;--soft:#eef2f7;--line:#dfe5ed;--text:#172338;--muted:#516078;--brand:#08665b;--accent:#daf3ed;--good:#07644e;--bad:#a82135;--shadow:0 2px 4px #16203909}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101721;--surface:#181f2c;--soft:#222d3f;--line:#33415a;--text:#edf2fb;--muted:#a6b4ca;--brand:#2ebda7;--accent:#163e3a;--good:#7be1bf;--bad:#ff9d9f;--shadow:none}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea,summary{outline-offset:3px}button{cursor:pointer}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,4vw,34px);line-height:1.25;letter-spacing:-.03em}h2{font-size:17px}h3{font-size:14px}.app{display:grid;grid-template-columns:222px minmax(0,1fr);min-height:100vh}aside{border-right:1px solid var(--line);background:var(--surface);padding:25px 15px}.brand{padding:0 9px 24px;display:flex;gap:10px;align-items:center;font-weight:750}.mark{display:grid;place-items:center;width:34px;height:34px;background:var(--accent);color:var(--good);border-radius:10px;font-size:18px}.brand small{font-weight:500;color:var(--muted);display:block}.nav{display:grid;gap:4px;position:sticky;top:15px}.nav button{text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--muted);white-space:nowrap}.nav button[aria-current]{background:var(--accent);color:var(--good);font-weight:700}.nav button:hover{background:var(--soft)}main{min-width:0;padding:27px clamp(14px,3vw,44px) 44px;max-width:1900px}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tools,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools>select{max-width:min(100%,245px)}.local,.badge{color:var(--good);background:var(--accent);padding:4px 9px;border-radius:7px;font-size:12px;font-weight:650}.intro{margin-bottom:20px}.intro p,.hint,small{color:var(--muted)}.intro p{margin-top:6px}.layout{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,1.65fr);align-items:start;gap:15px}.stack{display:grid;gap:15px;min-width:0}.wide{grid-column:1/-1}.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0;box-shadow:var(--shadow)}.card h2{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:9px}.metric{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;overflow-wrap:anywhere}.metric strong{display:block;font-size:clamp(16px,2vw,21px);font-variant-numeric:tabular-nums;line-height:1.35}.metric small{display:block;margin-top:3px}.positive{color:var(--good)}.negative,.error{color:var(--bad)}.notice{padding:10px 12px;border-radius:8px;background:var(--soft);margin-bottom:13px}.field{min-width:0;display:grid;align-content:start;gap:4px}.field>span:first-child{font-size:12px;font-weight:650}.field small{font-weight:400}.help{width:18px;height:18px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);padding:0;line-height:1;margin-left:3px}.helptext{padding:6px;background:var(--soft);border-radius:5px}.helptext[hidden]{display:none}input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:var(--surface);min-width:0}input[type=range]{width:100%;margin:2px 0;accent-color:var(--brand)}input[type=checkbox]{accent-color:var(--brand)}textarea{min-height:65px;resize:vertical}.btn{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-weight:650}.btn:hover{background:var(--soft)}.btn.primary{background:var(--accent);color:var(--good)}.btn.danger{color:var(--bad)}details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}summary{cursor:pointer;font-weight:650;margin-bottom:9px}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px}td input:not([type=checkbox]),td select{min-width:75px!important}.results td:not(:first-child){white-space:nowrap}.chart{display:block;width:100%;height:auto;overflow:visible}.chart text{fill:var(--muted);font:10px sans-serif}.chart .gridline{stroke:var(--line)}.legend{display:flex;gap:10px;flex-wrap:wrap;padding-top:8px;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.heat button{width:100%;min-width:72px;border:0;border-radius:5px;padding:6px 4px;white-space:nowrap;color:#182838}.heat td,.heat th{padding:4px}.loss{background:#ffdadf}.under{background:#f9ecb7}.on{background:#c5eedc}.above{background:#86d4ad}.bar{height:9px;border-radius:6px;background:var(--soft);overflow:hidden;margin:7px 0}.bar span{display:block;background:var(--brand);height:100%}.status{min-height:20px;margin-top:8px}.footnote{margin-top:10px}.formulas li{margin-bottom:7px}.mobile-label{display:none}
+@media(max-width:1150px){.app{grid-template-columns:180px minmax(0,1fr)}aside{padding-inline:10px}.charts{grid-template-columns:1fr}}
+@media(max-width:850px){.app{display:block}aside{padding:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 8px}.brand small{display:none}.nav{display:flex;gap:3px;overflow:auto;position:static}.nav button{flex:none;padding:7px 9px}main{padding-top:14px}.layout,.charts{grid-template-columns:1fr}.top .tools{width:100%}.card{padding:12px}.intro{margin-bottom:13px}.tools>select{flex:1 1 125px}.mobile-label{display:inline}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){button{transition:background-color .12s}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="brand"><span class="mark" aria-hidden="true">∑</span><span>Amazon US<small>利润与广告计算器 · V1.0</small></span></div><nav class="nav" id="nav" aria-label="计算器导航"></nav></aside>
+<main><div class="top"><div class="tools" id="toolbar"></div><span class="local" id="storage">本地保存</span></div><div id="alerts" aria-live="polite"></div><div class="intro"><h1 id="title"></h1><p id="subtitle"></p></div><div id="page"></div><div class="status hint" id="status" role="status"></div></main>
+</div>
+<script id="engine">
+"use strict";
+const Engine = (() => {
+  const sum = values => values.reduce((total, value) => total + value, 0);
+  const rate = value => value / 100;
+  const div = (a, b) => b > 0 && Number.isFinite(a) ? a / b : null;
+  const roundUp = (n, step) => step > 0 ? Math.ceil(n / step - 1e-10) * step : n;
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const cost = (name, value = 0, group = "采购", unit = "item", currency = "CNY") =>
+    ({name, value, group, unit, currency, batch:1, enabled:true, note:""});
+  const purchaseNames = ["商品采购价","刺绣费用","印刷费用","个性化定制","二次加工","配件","产品标签","包装袋","包装盒","礼品包装","防护材料","国内运输","国内仓储","质检","拣货","打包人工","其他采购","FNSKU 标签","外箱","FBA 预处理","国内仓库操作"];
+  const shippingFees = ["燃油附加费","旺季附加费","偏远地区费","清关服务","关税","进口税费","运输保险","尾程配送","签名服务","丢件或损坏预留","补发预留","美国退货处理","其他物流"];
+  const inboundNames = ["报关","清关","关税及进口税","保险","港口及提货","美国本地运输","其他头程"];
+  const fbaNames = ["FBA Fulfillment Fee · 配送费","Inbound Placement · 入库配置费","Storage Fee · 仓储费","Aged Inventory · 超龄库存费","Low-inventory-level · 低库存费","Returns Processing · 退货处理费","Removal · 移除费","Disposal · 弃置费","其他 FBA 费用"];
+  const newRoute = (name = "中国直发标准线路") => ({
+    name, kind:"linear", basis:"greater", divisor:6000, divisorCustom:6000, net:0, package:0, accessories:0,
+    length:0,width:0,height:0,min:0, step:"0", stepCustom:10, manual:0, perKg:138, fixed:19,
+    firstWeight:100, firstFee:0, nextWeight:100,nextFee:0, perItem:0, final:0,
+    tiers:"100:34\n200:47\n500:88\n1000:157",
+    extras:shippingFees.map(name => ({...cost(name,0,"物流","order"),enabled:false}))
+  });
+  const defaults = () => ({
+    name:"新商品", code:"", asin:"",sku:"",category:"",vendor:"",vendorUrl:"",competitorUrl:"",goodsStatus:"待选品",
+    custom:false, notes:"",mode:"FBM", scenario:"基础方案",
+    price:0, buyerShip:0, free:true, customize:0, accessory:0, qty:1, discountType:"none",
+    pct:0, fixedDiscount:0, coupon:0, stackCoupon:false, couponFee:0, fx:6.67, fxLoss:0, paymentPct:0,paymentFlat:0,
+    otherRevenue:0, referral:15,minReferral:0, perSale:0, plan:"pro", monthlyFee:39.99, individualFee:0,
+    software:0, fixedOther:0, fixedShare:100, monthlyExtra:0, promo:0, vine:0, otherFee:0, taxEnabled:false, incomeTax:0,
+    costs:purchaseNames.map((name, i)=>cost(name,0, i>=7&&i<=10 ? "包装" : i>=17 ? "FBA采购" : "采购")),
+    routes:[newRoute()], route:0,
+    fba:{method:"空运", batchQty:1, kg:0, cbm:0, priceKg:0, priceCbm:0, fixed:0,
+      extras:inboundNames.map(name=>cost(name,0,"头程","batch")), allocation:"quantity", portion:1,
+      inventory:0, initial:0, daily:0, lead:0, transit:0, receiving:0, safety:0, turnover:0,
+      stale:0, salvage:0, capital:0, fees:fbaNames.map(name=>cost(name,0,"FBA","item","USD"))},
+    ad:{cpc:0.43, ctr:0.5, cvr:5, organicCVR:5, share:100, traffic:60, mode:"orders",
+      dayBudget:0, monthBudget:0, views:0, clicks:0, orders:0, aov:0, useAov:false, adQty:1},
+    after:{mode:"simple", type:"fixed", reserve:0, returnRate:0, refundRate:0, lostRate:0, damageRate:0, reshipRate:0,
+      cancelRate:0, refund:0, fullRefund:true, returnShip:0, admin:0, feeCredit:0,
+      resell:0, residual:0, customResidual:0, lostCredit:0, reshipCost:0, compensation:0, other:0},
+    monthOrders:0, days:30, goal:8000, target:20,targetMargin:15, conservativeCVR:3, improvedCVR:8,
+    links:1, cashDays:30, goalOverride:false, goalContribution:20
+  });
+  const entered = (value, currency, fx) => currency === "USD" ? value * fx : value;
+  function costValue(row, qty, fx) {
+    if (!row.enabled) return 0;
+    const multiplier = row.unit === "order" ? 1 : row.unit === "batch" ? qty / row.batch : qty;
+    return entered(row.value, row.currency, fx) * multiplier;
+  }
+  function tiersOf(value) {
+    const tiers=[];
+    for (const line of value.split(/\n/)) {
+      if (!line.trim()) continue;
+      const match = line.match(/^\s*(\d+(?:\.\d+)?)\s*[:：,]\s*(\d+(?:\.\d+)?)\s*$/);
+      if (!match) return null;
+      const entry = match.slice(1).map(Number);
+      if (entry[0] <= (tiers.at(-1)?.[0] ?? 0)) return null;
+      tiers.push(entry);
+    }
+    return tiers.length ? tiers : null;
+  }
+  function logistics(route, qty, fx, forcedGrams) {
+    const factor = Number(route.divisor) || route.divisorCustom;
+    const actual = (route.net + route.accessories) * qty + route.package;
+    const volume = route.length * route.width * route.height / factor * 1000;
+    const basis = {actual, volume, greater:Math.max(actual,volume), manual:route.manual}[route.basis];
+    const step = route.step === "custom" ? route.stepCustom : Number(route.step);
+    const grams = roundUp(Math.max(forcedGrams ?? basis, route.min), step);
+    const tiers = route.kind === "tier" ? tiersOf(route.tiers) : null;
+    const methods = {
+      linear: () => grams / 1000 * route.perKg + route.fixed,
+      first: () => route.firstFee + Math.max(0, roundUp(grams - route.firstWeight, route.nextWeight) / route.nextWeight) * route.nextFee,
+      tier: () => tiers?.find(([upper]) => upper >= grams)?.[1] ?? null,
+      item: () => route.perItem * qty,
+      manual: () => route.final
+    };
+    const base = methods[route.kind]();
+    const extras = sum(route.extras.map(row=>costValue(row,qty,fx)));
+    return {actual, volume, grams, base, extras, total:base === null ? null : base+extras};
+  }
+  function inbound(p) {
+    const f = p.fba;
+    const base = f.kg * f.priceKg + f.cbm * f.priceCbm + f.fixed;
+    const batch = base + sum(f.extras.filter(row=>row.enabled).map(row=>entered(row.value,row.currency,p.fx)));
+    const fraction = f.allocation === "quantity" ? f.portion / f.batchQty :
+      f.portion / (f.allocation === "weight" ? f.kg : f.cbm);
+    return {batch, unit: Number.isFinite(fraction) && fraction <= 1 ? batch * fraction / (f.allocation === "quantity" ? f.portion : 1) : null};
+  }
+  function calculate(p, options = {}) {
+    const qty = p.qty, fx = p.fx;
+    const goods = p.price * qty;
+    const discount = p.discountType === "percent" ? goods * rate(p.pct) : p.discountType === "fixed" ? p.fixedDiscount : 0;
+    const coupon = p.discountType === "none" || p.stackCoupon ? p.coupon : 0;
+    const merchandise = Math.max(0, goods - discount - coupon);
+    const buyerShip = p.free ? 0 : p.buyerShip;
+    const referralBase = merchandise + buyerShip + p.customize + p.accessory;
+    const usd = referralBase + p.otherRevenue;
+    const revenue = usd * fx;
+    const referral = Math.max(referralBase * rate(p.referral), p.minReferral * qty) * fx;
+    const fxCost = revenue * rate(p.fxLoss);
+    const collection = revenue * rate(p.paymentPct) + p.paymentFlat * fx;
+    const platform = referral + (p.perSale * qty + (p.plan === "individual" ? p.individualFee * qty : 0) +
+      (coupon > 0 ? p.couponFee : 0) + p.promo + p.otherFee) * fx + collection + fxCost;
+    const availableCosts = p.costs.filter(row=>row.group!=="FBA采购" || p.mode==="FBA");
+    const packaging = sum(availableCosts.filter(row=>row.group==="包装").map(row=>costValue(row,qty,fx)));
+    const procurement = sum(availableCosts.filter(row=>row.group!=="包装").map(row=>costValue(row,qty,fx)));
+    const route = p.routes[p.route];
+    const shipping = logistics(route,qty,fx,options.grams);
+    const freight = inbound(p);
+    const fbaFee = sum(p.fba.fees.map(row=>costValue(row,qty,fx)));
+    const transportation = p.mode==="FBM" ? shipping.total : freight.unit === null ? null : freight.unit * qty;
+    const fulfillment = p.mode==="FBA" ? fbaFee : 0;
+    const productLogistics = options.transportation ?? transportation;
+    const rawCost = productLogistics === null ? null : procurement + packaging + productLogistics;
+    const a = p.after;
+    const eventRates = [a.returnRate,a.refundRate,a.lostRate,a.damageRate,a.reshipRate,a.cancelRate].map(rate);
+    const badEvents = sum(eventRates) > 1 + 1e-10;
+    const refund = a.fullRefund ? revenue : Math.min(a.refund * fx,revenue);
+    const credit = Math.min(a.feeCredit * fx,platform);
+    const feeLoss = a.admin * fx - credit;
+    const recovered = (p.custom ? a.customResidual : a.residual) * rate(a.resell);
+    const reship = a.reshipCost + a.compensation;
+    const eventLoss = [refund + feeLoss + a.returnShip - recovered, refund + feeLoss,
+      reship - a.lostCredit, reship, reship, revenue - platform - (rawCost ?? 0) - fulfillment];
+    const afterCost = a.mode === "simple" ? (a.type === "percent" ? revenue * rate(a.reserve) : a.reserve) :
+      badEvents ? null : sum(eventRates.map((r,i)=>r*eventLoss[i])) + a.other;
+    const ad = p.ad;
+    const adCVR=rate(ad.cvr), organicCVR=rate(ad.organicCVR), traffic=rate(ad.traffic);
+    const share = ad.mode==="traffic" ? div(traffic*adCVR, traffic*adCVR + (1-traffic)*organicCVR) : rate(ad.share);
+    const cpa = div(ad.cpc,adCVR);
+    const adCost = share===0 ? 0 : share===null || cpa===null ? null : cpa*fx*share;
+    const before = rawCost === null || afterCost === null ? null : revenue-platform-rawCost-fulfillment-afterCost;
+    const contribution = before===null || adCost===null ? null : before-adCost;
+    const monthlyFixed = ((p.plan==="pro" ? p.monthlyFee : 0)+p.software+p.fixedOther)*fx*rate(p.fixedShare);
+    const monthlyExtra = (p.monthlyExtra+p.vine)*fx;
+    const n = p.monthOrders;
+    const month = n===0 ? -monthlyFixed-monthlyExtra : contribution===null ? null : contribution*n-monthlyFixed-monthlyExtra;
+    const tax = month === null ? null : p.taxEnabled ? Math.max(0,month)*rate(p.incomeTax) : 0;
+    const averageAdOrder = ad.useAov ? ad.aov : usd;
+    const adSpend = n===0 ? 0 : adCost===null ? null : adCost*n;
+    const adOrders = share===null ? null : n * share;
+    const landed = freight.unit === null ? null : (procurement+packaging)/qty+freight.unit;
+    const initial = p.mode!=="FBA" || landed===null ? null : landed*p.fba.initial;
+    const daily = p.fba.daily || n * qty / p.days;
+    const lead = p.fba.lead+p.fba.transit+p.fba.receiving;
+    const cover = div(p.fba.inventory,daily);
+    const avgStock = p.fba.turnover > 0 ? daily * p.fba.turnover / 2 : p.fba.inventory / 2;
+    const tied = landed === null ? null : avgStock*landed*rate(p.fba.capital)*p.days/365;
+    const stale = landed===null ? null : Math.max(0,landed-p.fba.salvage)*p.fba.initial*rate(p.fba.stale);
+    return {usd,revenue,merchandise,referralBase,referral,fxCost,collection,platform,procurement,packaging,shipping,freight,
+      transportation:productLogistics,rawCost,fulfillment,afterCost,eventRates,eventLoss,badEvents,adCVR,share,cpa,adCost,before,
+      contribution, monthlyFixed,monthlyExtra,month,tax,netMonth:month===null ? null : month-tax,averageAdOrder,adSpend,adOrders,
+      adACOS:share>0&&cpa!==null ? div(cpa,averageAdOrder) : null,
+      tacos:adCost===null ? null : div(adCost,revenue),
+      roas:share>0&&cpa!==null ? div(averageAdOrder,cpa) : null,
+      monthRate:month===null ? null : div(month,revenue*n), dayAds:adOrders===null ? null : adOrders/p.days,
+      organicOrders:adOrders===null ? null : n-adOrders, landed,initial,daily,cover,lead,
+      turns:div(365,p.fba.turnover || cover || 0),tied,stale,
+      reorder:cover===null ? null : Math.max(0,cover-lead-p.fba.safety),
+      orderQty:Math.max(0,Math.ceil(daily*(lead+p.fba.safety+(p.fba.turnover || 0))-p.fba.inventory)),
+      recovery:initial!==null && contribution>0 ? div(initial, contribution*daily/qty) : null,
+      roi:initial!==null && month!==null ? div(month,initial) : null};
+  }
+  function targetCPC(p, r, goal) {
+    return r.share>0 && r.before!==null && r.adCVR>0 ? (r.before-goal)*r.adCVR/(p.fx*r.share) : null;
+  }
+  function purchaseCap(p, goal, cvr) {
+    const s=copy(p);
+    if(cvr!==undefined) s.ad.cvr=cvr;
+    const row=s.costs[0], active=s.after.mode==="detailed" ? 1-rate(s.after.cancelRate) : 1;
+    row.enabled=false;
+    const r=calculate(s);
+    return r.contribution===null || active<=0 ? null : (r.contribution-goal)/(s.qty*active);
+  }
+  function solvePrice(p, target, margin) {
+    const s=copy(p);
+    const gap = price => {
+      s.price=price;
+      const r=calculate(s);
+      if (r.contribution===null) return null;
+      return margin!==undefined ? r.contribution-r.revenue*margin/100 : r.contribution-target;
+    };
+    const start=gap(0);
+    if(start===null) return null;
+    if(start>=0 && margin===undefined) return 0;
+    // Commission minimum and discounts create piecewise ranges. Find the first crossing.
+    let previous=0;
+    for(let upper=.01; upper<=1e7; upper*=1.45){
+      const result=gap(upper);
+      if(result>=0 && (margin===undefined || calculate(s).revenue>0)){
+        let lower=previous;
+        for(let i=0;i<52;i++){
+          const middle=(lower+upper)/2;
+          const value=gap(middle);
+          if(value>=0 && (margin===undefined || calculate(s).revenue>0)) upper=middle;
+          else lower=middle;
+        }
+        return Math.ceil((upper-1e-10)*100)/100;
+      }
+      previous=upper;
+    }
+    return null;
+  }
+  function weightCap(p, cap) {
+    const route=p.routes[p.route];
+    if(cap===null || p.mode!=="FBM" || ["manual","item"].includes(route.kind)) return null;
+    if(route.kind==="linear" && route.perKg===0 || route.kind==="first" && route.nextFee===0) return null;
+    const fee=grams=>logistics(route,p.qty,p.fx,grams).total;
+    const allowed=grams=>fee(grams)!==null && fee(grams)<=cap+1e-8;
+    if(!allowed(0)) return 0;
+    let low=0, high=1;
+    while (high<=1e8 && allowed(high)) high*=2;
+    if (high>1e8) return null;
+    while(high-low>1){ const mid=Math.floor((high+low)/2); if(allowed(mid)) low=mid; else high=mid; }
+    return low;
+  }
+  function monthlyGoal(p, r) {
+    const contribution=p.goalOverride?p.goalContribution:r.contribution;
+    const orders=contribution>0 ? Math.ceil(Math.max(0,p.goal+r.monthlyFixed+r.monthlyExtra)/contribution) : null;
+    const ads=orders===null||r.share===null ? null : orders*r.share;
+    const clicks=ads===0 ? 0 : div(ads,r.adCVR);
+    const spend=clicks===null ? null : clicks*p.ad.cpc*p.fx;
+    const purchase=orders===null ? null : orders*(r.procurement+r.packaging);
+    const transport=orders===null||r.transportation===null ? null : orders*r.transportation;
+    const cash=[purchase,transport,spend].includes(null) ? null :
+      (purchase+transport+spend)*p.cashDays/p.days+(r.initial ?? 0);
+    return {orders,ads,organic:ads===null?null:orders-ads,clicks,spend,purchase,transport,cash};
+  }
+  return {defaults,newRoute,copy,cost,costValue,logistics,calculate,div,targetCPC,purchaseCap,solvePrice,weightCap,monthlyGoal};
+})();
+if(typeof module !== "undefined") module.exports=Engine;
+</script>
+<script id="interface">
+"use strict";
+const E=Engine;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const labels=[
+  ["dashboard","经营总览","查看单笔利润、广告成本和月度表现。选择已有商品或从空白方案开始。"],
+  ["fbm","FBM 利润","卖家自行配送 · 编辑此方案的收入、货品成本、履约费用与售后。"],
+  ["fba","FBA 利润","亚马逊配送 · 核算采购、头程、仓储与补货资金。FBA 费用按后台或自定义报价填写。"],
+  ["compare","FBA / FBM 对比","并排比较两套独立经营方案的利润、广告门槛和库存投入。"],
+  ["ads","广告成本","区分广告流量占比和广告归因订单占比，再核对 CPC 与转化率是否匹配利润目标。"],
+  ["price","反向定价与成本","用当前方案的费用结构，倒推出拿货、定价、物流和 CPC 的可行边界。"],
+  ["heat","敏感性分析","查看两个参数同时变动时的利润。点选单元格检查并应用该情景。"],
+  ["monthly","月度经营目标","把月利润目标换算成订单、广告预算和资金周转需求。"],
+  ["products","多产品管理","维护产品及其独立情景，也可勾选跨产品方案比较。"],
+  ["shipping","物流成本","管理多条直发线路，核对计费重量、报价方式和附加费用。"],
+  ["data","参数及数据管理","备份、恢复和管理浏览器中的本地数据。"],
+  ["help","公式与使用说明","查看费用、利润、广告、库存和现金流的统计口径。"]
+];
+const statusOptions=["待选品","待打样","待上架","测试中","经营中","已淘汰"];
+const examples=[
+ ["PVC防水条纹化妆包",26.99,200,.51,12],["格纹荷叶边化妆包",25.99,150,.43,20],
+ ["条纹针织化妆包",22.99,210,.39,15],["悬挂旅行四分仓化妆包",24.99,180,.81,18],
+ ["鳄鱼纹PU皮革化妆包",24.99,150,.81,18],["纯色绗缝大开口化妆包",24.99,170,.43,15],
+ ["泡泡纱化妆包",19.99,90,.73,12],["华夫格化妆包",19.99,80,.44,12],
+ ["碎花棉布化妆包",19.99,140,.81,10],["斑马纹化妆包",19.99,140,1.08,8]
+];
+const uid=()=>globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+Math.random().toString(36).slice(2);
+const key="amazon-us-profit-v1";
+const allocate=(p,id=uid())=>({...p,id});
+function samples(){
+  return examples.map(([name,price,manual,cpc,cost],i)=>{
+    const s=E.defaults();
+    Object.assign(s,{name,price,code:"MB-"+String(i+1).padStart(2,"0"),
+      notes:[3,4,8].includes(i)?"压力测试假设：缺少款式专属 PPC，使用通用定制词参考价。":"模拟选品数据。重量、售价、采购和广告是假设。"});
+    Object.assign(s.routes[0],{basis:"manual",manual});
+    s.ad.cpc=cpc;
+    s.costs[0].value=cost;
+    s.costs.find(row=>row.name==="包装袋").value=5;
+    return {id:uid(),example:true,scenarios:[allocate(s)]};
+  });
+}
+function initial(withExamples=true){
+  const products=[{id:uid(),example:false,scenarios:[allocate(E.defaults())]},...(withExamples?samples():[])];
+  return {version:1,products,active:products[0].id,scenario:products[0].scenarios[0].id,
+    theme:"light",currency:"both",professional:false};
+}
+const enums={
+  mode:["FBM","FBA","orders","traffic","simple","detailed"], goodsStatus:statusOptions,
+  discountType:["none","percent","fixed"],plan:["pro","individual","none"],divisor:[5000,6000,0],
+  allocation:["quantity","weight","volume"],kind:["linear","first","tier","item","manual"],
+  basis:["actual","volume","greater","manual"], step:["0","10","50","100","500","custom"],
+  type:["fixed","percent"],unit:["item","order","batch"],currency:["CNY","USD"],group:["采购","包装","FBA采购","物流","头程","FBA"]
+};
+const percentages=new Set("pct fxLoss paymentPct referral fixedShare incomeTax stale capital ctr cvr organicCVR share traffic returnRate refundRate lostRate damageRate reshipRate cancelRate resell targetMargin conservativeCVR improvedCVR".split(" "));
+const positive=new Set("qty fx batch days links divisorCustom stepCustom nextWeight batchQty portion".split(" "));
+const signed=new Set(["goalContribution"]);
+const maxs={qty:10000,days:366,links:100000,batch:1e9,batchQty:1e9};
+function validNumber(value,k){
+  return typeof value==="number"&&Number.isFinite(value)&&Math.abs(value)<1e12
+    && (signed.has(k)||value>=0)&&(!positive.has(k)||value>0)&&(!percentages.has(k)||value<=100)
+    && (!maxs[k]||value<=maxs[k])&&(!["days","links"].includes(k)||Number.isInteger(value));
+}
+function normalize(value,template,k="",path=""){
+  if(Array.isArray(template)){
+    if(!Array.isArray(value)||value.length>120||(["costs","routes"].includes(k)&&!value.length)) throw Error(path);
+    return value.map((item,i)=>normalize(item,template[0],String(i),path+"["+i+"]"));
+  }
+  if(typeof template==="object"){
+    if(!value||typeof value!=="object"||Array.isArray(value)) throw Error(path);
+    return Object.fromEntries(Object.entries(template).map(([key,base])=>[key,
+      Object.hasOwn(value,key)?normalize(value[key],base,key,path+"."+key):E.copy(base)]));
+  }
+  if(typeof value!==typeof template || (typeof value==="number"&&!validNumber(value,k))
+      || (typeof value==="string"&&value.length>20000) || (enums[k]&&!enums[k].includes(value))) throw Error(path);
+  return value;
+}
+function validate(data){
+  if(!data||data.version!==1||!Array.isArray(data.products)||!data.products.length||data.products.length>500) throw Error("备份版本或商品列表");
+  const ids=new Set();
+  const identifier=id=>{
+    if(typeof id!=="string" || !/^[\w-]{1,90}$/.test(id)||ids.has(id)) throw Error("产品或方案编号");
+    ids.add(id); return id;
+  };
+  const base=E.defaults();
+  const products=data.products.map(product=>{
+    const id=identifier(product?.id);
+    if(typeof product.example!=="boolean"||!Array.isArray(product.scenarios)||!product.scenarios.length||product.scenarios.length>100) throw Error("经营方案列表");
+    return {id,example:product.example,scenarios:product.scenarios.map(scenario=>{
+      const copy=normalize(scenario,base,"","方案");
+      if(!["FBM","FBA"].includes(copy.mode) || !["orders","traffic"].includes(copy.ad.mode) ||
+        !["simple","detailed"].includes(copy.after.mode) || !Number.isInteger(copy.route)||!copy.routes[copy.route]||
+        copy.costs[0].unit!=="item"||copy.costs[0].group!=="采购"||
+        copy.after.type==="percent"&&copy.after.reserve>100) throw Error("方案模式、采购主项或售后预留");
+      return allocate(copy,identifier(scenario.id));
+    })};
+  });
+  if(!["light","dark"].includes(data.theme)||!["both","CNY","USD"].includes(data.currency)||typeof data.professional!=="boolean") throw Error("显示设置");
+  const active=products.find(p=>p.id===data.active)??products[0];
+  return {version:1,products,active:active.id,scenario:(active.scenarios.find(s=>s.id===data.scenario)??active.scenarios[0]).id,
+    theme:data.theme,currency:data.currency,professional:data.professional};
+}
+let state, initError="";
+try{
+  const stored=localStorage.getItem(key);
+  state=stored?validate(JSON.parse(stored)):initial();
+}catch{state=initial();initError="已有本地数据读取失败。当前使用临时数据，导出备份或导入有效文件后再继续。";}
+let protectedStorage=!!initError;
+let section="dashboard", query="", statusFilter="", sortBy="name", selected=new Set(), compareIds={FBM:"",FBA:""};
+let heatKind=0, heatMetric="unit", heatBounds=null, heatSelection=null;
+let p, active;
+const numberFormat=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:2});
+const n=value=>Number.isFinite(value)?numberFormat.format(value):"—";
+const usd=(v,d=2)=>Number.isFinite(v)?"$"+v.toFixed(d):"—";
+const pct=value=>Number.isFinite(value)?(value*100).toFixed(2)+"%":"—";
+function money(value, fx=p.fx){
+  if(!Number.isFinite(value)) return "—";
+  if(state.currency==="USD") return usd(value/fx);
+  const amount="¥"+value.toFixed(2);
+  return state.currency==="both" ? amount+" · "+usd(value/fx) : amount;
+}
+function save(){
+  if(protectedStorage){$("storage").textContent="本地数据已保护";return;}
+  try{localStorage.setItem(key,JSON.stringify(state));$("storage").textContent="仅保存在本机";}
+  catch{$("storage").textContent="保存不可用 · 请导出 JSON";}
+}
+function tell(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error);}
+const get=(obj,path)=>path.split(".").reduce((v,k)=>v[k],obj);
+function set(obj,path,value){const parts=path.split("."), key=parts.pop(), parent=parts.length?get(obj,parts.join(".")):obj;parent[key]=value;}
+const options=(items,selectedValue)=>items.map(item=>{
+  const [value,label]=Array.isArray(item)?item:[item,item];
+  return '<option value="'+esc(value)+'"'+(String(value)===String(selectedValue)?" selected":"")+'>'+esc(label)+'</option>';
+}).join("");
+const select=(attr,items,value,label)=>'<select '+attr+' aria-label="'+esc(label)+'">'+options(items,value)+'</select>';
+const button=(action,label,type="")=>'<button type="button" class="btn '+type+'" data-action="'+action+'">'+esc(label)+'</button>';
+const note=text=>'<p class="hint footnote">'+esc(text)+'</p>';
+const grid=content=>'<div class="grid">'+content+'</div>';
+const card=(title,body)=>'<section class="card"><h2>'+esc(title)+'</h2>'+body+'</section>';
+const details=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>';
+const stack=content=>'<div class="stack">'+content+'</div>';
+const layout=(left,right)=>'<div class="layout">'+stack(left)+stack(right)+'</div>';
+const result=(id,content="")=>'<div id="'+id+'">'+content+'</div>';
+function field(path,label,config={}){
+  const value=get(p,path), type=config.type??(typeof value==="number"?"number":typeof value==="boolean"?"checkbox":"text");
+  const attr='data-path="'+esc(path)+'" aria-label="'+esc(label)+'"';
+  const base=path.split(".").at(-1), min=config.min??(signed.has(base)?-1e11:positive.has(base)?0.000001:0);
+  const max=config.max??(percentages.has(base)?100:maxs[base]??1e11);
+  let input;
+  if(config.options) input=select(attr,config.options,value,label);
+  else if(type==="textarea") input='<textarea '+attr+' maxlength="20000">'+esc(value)+'</textarea>';
+  else if(type==="checkbox") input='<input type="checkbox" '+attr+(value?" checked":"")+'>';
+  else input='<input type="'+type+'" '+attr+' value="'+esc(value)+'" '+(type==="number"?'min="'+min+'" max="'+max+'" step="any"':'maxlength="20000"')+'>';
+  if(config.range){
+    input+='<input type="range" aria-label="'+esc(label)+'滑块" data-path="'+esc(path)+'" min="0" max="'+
+      Math.max(config.range,value)+'" step="'+(config.step??.1)+'" value="'+value+'">';
+  }
+  const help=config.help?'<button type="button" class="help" data-action="help" aria-expanded="false" aria-label="'+esc(label)+'说明">?</button>':'';
+  return '<div class="field"><span>'+esc(label)+help+'</span>'+input+(config.help?'<small hidden class="helptext">'+esc(config.help)+'</small>':'')+'</div>';
+}
+const fields=entries=>grid(entries.map(args=>field(...args)).join(""));
+const choice=options=>({options});
+function metrics(rows){
+  return '<div class="metrics">'+rows.map(([label,value,klass="",hint=""])=>'<div class="metric"><small>'+esc(label)+'</small><strong class="'+klass+'">'+esc(value)+'</strong>'+(hint?'<small>'+esc(hint)+'</small>':'')+'</div>').join("")+'</div>';
+}
+const sign=x=>x<0?"negative":x>0?"positive":"";
+const line=(label,value)=>'<tr><th scope="row">'+esc(label)+'</th><td>'+esc(value)+'</td></tr>';
+const scroll=html=>'<div class="scroll">'+html+'</div>';
+const table=(head,body)=>scroll('<table class="results"><thead><tr>'+head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody></table>');
+function rows(path,kind){
+  const data=get(p,path);
+  return scroll('<table><thead><tr><th>启用</th><th>费用项目</th><th>金额</th><th>币种</th>'+(kind==="head"?"":"<th>计费单位</th><th>批次数量</th>")+
+    (kind==="purchase"?"<th>成本归类</th>":"")+'<th>备注</th></tr></thead><tbody>'+
+    data.map((item,i)=>{
+      const k=path+"."+i, f=(prop,label,conf)=>'<td>'+field(k+"."+prop,label,conf)+'</td>';
+      const primary=kind==="purchase"&&i===0;
+      return "<tr>"+f("enabled",item.name+" 启用")+f("name","名称")+f("value","金额")+
+        f("currency","币种",choice([["CNY","人民币"],["USD","美元"]]))+
+        (kind==="head"?"":primary?"<td>按件</td><td>—</td>":
+          f("unit","计费单位",choice([["item","按件"],["order","按单"],["batch","按批分摊"]]))+f("batch","每批总件数"))+
+        (kind==="purchase"?(primary?"<td>采购</td>":f("group","归类",choice(["采购","包装","FBA采购"]))):"")+
+        f("note","备注")+"</tr>";
+    }).join("")+'</tbody></table>')+(kind==="purchase"?button("add-cost","新增自定义费用"):"");
+}
+function basic(){
+  return fields([
+    ["price","商品单价（USD）",{help:"按件销售价格。商品折扣先作用于商品小计。"}],
+    ["qty","平均每单件数",{help:"按件成本乘以这个数量。每票运费、订单折扣和加价按订单记一次。"}],
+    ["fx","美元兑人民币",{help:"1 美元可兑换的人民币金额。汇兑损失在费用中单独扣除。"}],
+    ["monthOrders","月订单量"],["costs.0.value","主采购价 / 件",{help:"采购成本上限对应本项，统一以人民币 / 件显示。"}],
+    ["costs.0.currency","采购价币种",choice([["CNY","人民币"],["USD","美元"]])],
+    ["free","买家包邮"],["buyerShip","买家运费（USD / 单）"]
+  ]);
+}
+function commercial(){
+  return details("商品资料",fields([
+    ["code","产品编号"],["asin","ASIN · 商品编号"],["sku","SKU · 库存单位"],["category","类目"],
+    ["vendor","供应商"],["vendorUrl","供应商链接"],["competitorUrl","竞品链接"],["custom","个性化定制"],
+    ["goodsStatus","经营状态",choice(statusOptions)],["notes","备注",{type:"textarea"}]
+  ]))+details("收入、折扣及换汇",fields([
+    ["customize","定制加价（USD / 单）"],["accessory","配件及其他加价（USD / 单）"],["otherRevenue","其他收入（USD / 单）"],
+    ["discountType","商品折扣",choice([["none","无商品折扣"],["percent","百分比折扣"],["fixed","固定金额折扣"]])],
+    ["pct","商品折扣（%）"],["fixedDiscount","固定折扣（USD / 单）"],["coupon","Coupon 优惠券（USD / 单）"],
+    ["stackCoupon","允许商品折扣后叠加 Coupon"],["couponFee","Coupon 费用（USD / 兑现单）"],
+    ["fxLoss","汇兑损失（%）"],["paymentPct","收款手续费（%）"],["paymentFlat","收款固定费（USD / 单）"]
+  ])+note("先应用所选商品折扣，再按设置扣 Coupon。商品净额最低为零。买家销售税排除于收入和成本。"))+
+  details("平台费用与月度固定成本",fields([
+    ["referral","Referral Fee · 销售佣金（%）",{help:"按折后商品、买家运费及定制和配件加价计算，与每件最低佣金取较高者。默认 15% 为示例。"}],
+    ["minReferral","最低佣金（USD / 件）"],["perSale","其他销售固定费（USD / 件）"],
+    ["plan","销售计划",choice([["pro","Professional · 专业计划"],["individual","Individual · 个人计划"],["none","不计销售计划费用"]])],
+    ["monthlyFee","专业计划月租（USD / 月，示例）"],["individualFee","个人计划（USD / 件）"],
+    ["software","软件订阅（USD / 月）"],["fixedOther","其他固定费（USD / 月）"],["fixedShare","本方案分摊固定费（%）"],
+    ["promo","促销费（USD / 单）"],["otherFee","其他平台费（USD / 单）"],["vine","Vine 测评计划费用（USD / 当月）"],
+    ["monthlyExtra","其他当月费用（USD）"],["taxEnabled","估算所得税后利润"],["incomeTax","所得税率（%）"]
+  ]))+details("采购、加工、包装及国内物流",rows("costs","purchase"));
+}
+function afterFields(){
+  const common=fields([["after.mode","售后计算口径",choice([["simple","简单预留"],["detailed","订单情景期望值"]])]]);
+  const rest=p.after.mode==="simple"?fields([
+    ["after.type","预留方式",choice([["fixed","固定人民币 / 单"],["percent","收入百分比"]])],
+    ["after.reserve",p.after.type==="percent"?"售后预留（%）":"预留金额（RMB / 单）",{max:p.after.type==="percent"?100:1e11}]
+  ]):fields([
+    ["after.returnRate","退货退款率（%）"],["after.refundRate","仅退款率（%）"],["after.lostRate","丢件后补发率（%）"],
+    ["after.damageRate","破损后补发率（%）"],["after.reshipRate","其他补发率（%）"],["after.cancelRate","履约前取消率（%）"],
+    ["after.fullRefund","退货和仅退款均全额退款"],["after.refund","部分退款金额（USD）"],
+    ["after.returnShip","退货运费（RMB）"],["after.admin","退款管理费（USD）"],["after.feeCredit","平台返还费用（USD）"],
+    ["after.resell","退回商品可再次销售比例（%）"],["after.residual","普通商品可回收价值（RMB / 单）"],
+    ["after.customResidual","定制商品可回收价值（RMB / 单）"],["after.reshipCost","补发采购及物流（RMB / 单）"],
+    ["after.lostCredit","丢件赔付回收（RMB / 单）"],["after.compensation","补发客诉赔偿（RMB / 单）"],["after.other","其他平均售后费用（RMB / 单）"]
+  ])+note("六类异常订单互斥。履约前取消视为收入、原履约成本及平台费用均未发生。退货和退款保留已发生采购及物流，按指定金额返还平台费。补发保留原单收入。广告成本随订单保留。");
+  return '<details id="after-fields"><summary>退货、退款及售后</summary>'+common+rest+'</details>';
+}
+function routeFields(){
+  const prefix="routes."+p.route+".", route=p.routes[p.route];
+  const labels=[
+    ["name","线路名称"],["basis","计费重量",choice([["actual","实际重量"],["volume","体积重量"],["greater","取实重与体积重较大值"],["manual","手动指定"]])],
+    ["net","商品净重（g / 件）"],["accessories","配件重量（g / 件）"],["package","包装总重（g / 票）"],
+    ["manual","指定计费重量（g / 票）"],["length","整票长（cm）"],["width","整票宽（cm）"],["height","整票高（cm）"],
+    ["divisor","体积重系数",choice([[5000,"5000"],[6000,"6000"],[0,"自定义"]])],["divisorCustom","自定义体积重系数"],
+    ["min","最低计费重量（g）"],["step","重量向上进位",choice([["0","不进位"],["10","10 g"],["50","50 g"],["100","100 g"],["500","500 g"],["custom","自定义"]])],
+    ["stepCustom","自定义进位（g）"],["kind","报价模式",choice([
+      ["linear","每公斤 + 每票固定费"],["first","首重 + 续重"],["tier","重量阶梯"],["item","按件固定费"],["manual","手动费用"]
+    ])]
+  ];
+  const priceFields={linear:[["perKg","每公斤运费（RMB）"],["fixed","每票固定费（RMB）"]],
+    first:[["firstWeight","首重（g）"],["firstFee","首重费用（RMB）"],["nextWeight","续重阶梯（g）"],["nextFee","每阶续重费（RMB）"]],
+    tier:[["tiers","每行 上限g:报价RMB（升序）",{type:"textarea"}]],item:[["perItem","固定运费（RMB / 件）"]],
+    manual:[["final","手填基础运费（RMB / 票）"]]};
+  return '<div class="actions">'+select('data-action="pick-route"',p.routes.map((item,i)=>[i,item.name]),p.route,"当前物流方案")+
+    button("add-route","新建线路")+button("copy-route","复制线路")+(p.routes.length>1?button("delete-route","删除线路","danger"):"")+
+    '</div>'+note("默认 138 元/kg + 19 元/票为本任务指定报价。阶梯报价超出最后区间时，标记为未报价。")+
+    fields([...labels,...priceFields[route.kind]].map(([path,...args])=>[prefix+path,...args]))+
+    details("物流附加费用",rows(prefix+"extras","logistics")+note("报价已包含的收费可保持关闭。丢件、补发和退货预留请选择物流或售后其中一处录入。"));
+}
+function fbaFields(){
+  return details("采购准备与头程",fields([
+    ["fba.method","运输方式",choice(["空运","海运","快递","铁路","其他","自定义费用"])],
+    ["fba.batchQty","整批件数"],["fba.kg","整批实重（kg）"],["fba.cbm","整批体积（m³）"],
+    ["fba.priceKg","按重量报价（RMB / kg）"],["fba.priceCbm","按体积报价（RMB / m³）"],["fba.fixed","固定头程费（RMB / 批）"],
+    ["fba.allocation","混批分摊依据",choice([["quantity","按件数"],["weight","按单件重量"],["volume","按单件体积"]])],
+    ["fba.portion","本品单件 kg / m³（件数法填 1）"]
+  ])+note("重量及体积报价可相加。纯重量或体积报价请将另一项置零。混批以本品单件所占的重量或体积分摊。")+
+  rows("fba.extras","head"))+details("FBA 配送、入库及仓储费",rows("fba.fees","fba")+
+    '<div class="actions">'+button("fee-template","导出当前费率")+button("fee-import","导入自定义费率")+'</div>'+
+    note("手工费率表按件、按单或每批数量分摊，费用值请从自己的后台或报价获取。"))+
+  details("首批库存及补货",fields([
+    ["fba.initial","首批采购件数"],["fba.inventory","当前库存件数"],["fba.daily","预计日销量（件，0 则按月订单折算）"],
+    ["fba.lead","生产周期（天）"],["fba.transit","运输周期（天）"],["fba.receiving","入仓周期（天）"],
+    ["fba.safety","安全库存天数"],["fba.turnover","计划周转天数"],["fba.stale","预计滞销比例（%）"],
+    ["fba.salvage","滞销回收价值（RMB / 件）"],["fba.capital","年化资金成本（%）"]
+  ]));
+}
+function adFields(full){
+  return fields([
+    ["ad.mode","广告结构",choice([["orders","A · 按广告订单占比"],["traffic","B · 按广告流量占比计算"]])],
+    ["ad.cpc","CPC · 单次点击成本（USD）",{range:5,step:.01,help:"可直接键入高于滑块当前范围的 CPC。"}],
+    ["ad.cvr","广告 CVR · 点击转化率（%）",{range:100,help:"广告归因订单 ÷ 同口径广告点击。"}],
+    ...(p.ad.mode==="orders"?[["ad.share","广告订单占比（%）",{range:100}]]:[
+      ["ad.traffic","广告流量占比（%）",{range:100}],
+      ["ad.organicCVR","自然 CVR（%）",{range:100,help:"与广告基于同一访问或点击口径。"}]
+    ])
+  ])+'<div class="actions footnote">'+[100,80,60,40,20,0].map((value,index)=>button("share-"+value,
+    ["新品","起步","增长","稳定","自然为主","纯自然"][index]+" "+value+"%")).join("")+'</div>'+
+    (full?'<div class="actions footnote">'+[1,3,5,8,10,15].map((value,index)=>button("cvr-"+value,
+    ["极端","保守","基础","改善","理想","高转化"][index]+" "+value+"%")).join("")+'</div>'+
+      details("预算、实测数据及广告客单价",fields([
+        ["ad.ctr","CTR · 广告点击率（%）",{range:100}],["ad.organicCVR","自然转化率（%）"],
+        ["ad.dayBudget","日预算（USD）"],["ad.monthBudget","月预算（USD）"],["ad.views","日曝光"],
+        ["ad.clicks","日点击"],["ad.orders","日广告订单"],["ad.useAov","ACOS 使用独立广告客单价"],
+        ["ad.aov","广告订单均额（USD）"],["ad.adQty","每笔广告订单件数"]
+      ])+note("实测数据单独用于参考。点击量优先取填写值，否则以曝光 × CTR 推算；归因预测按 CPC、CVR 与占比计算。")):"")+
+    note("阶段与转化率按钮对应可编辑情景假设。广告归因订单与广告带来的增量订单是不同指标。");
+}
+const colors=["#3aaa92","#697ad1","#e7a751","#de7085","#4c97c5","#9b77c0"];
+function chartBars(items,label){
+  const data=items.filter(([,value])=>Number.isFinite(value));
+  if(!data.length) return note("当前缺少可绘制的数据。");
+  const scale=126/Math.max(1,...data.map(([,v])=>Math.abs(v)));
+  const height=data.length*27+10;
+  return '<svg class="chart" viewBox="0 0 385 '+height+'" role="img" aria-label="'+esc(label)+'">' +
+    '<path class="gridline" d="M206 4V'+height+'"/>'+data.map(([name,v],i)=>{
+      const length=Math.abs(v)*scale;
+      return '<g><title>'+esc(name+" "+money(v))+'</title><text x="2" y="'+(i*27+19)+'">'+esc(name.slice(0,20))+
+       '</text><rect x="'+(v<0?206-length:206)+'" y="'+(i*27+7)+'" width="'+length+'" height="13" rx="3" fill="'+
+       (v<0?colors[3]:colors[0])+'"/><text x="343" y="'+(i*27+19)+'" text-anchor="end">'+esc(n(v))+'</text></g>';
+    }).join("")+'</svg>';
+}
+function donut(items,label,numeric=n){
+  const slices=items.filter(([,v])=>Number.isFinite(v)&&v>0);
+  const total=slices.reduce((sum,[,v])=>sum+v,0);
+  if(!total) return note("当前无正值可绘制。");
+  let offset=0;
+  return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><svg width="142" height="142" viewBox="0 0 120 120" role="img" aria-label="'+esc(label)+'">'+
+    slices.map(([name,value],i)=>{
+      const size=value/total*100;
+      const ring='<circle cx="60" cy="60" r="47" pathLength="100" fill="none" stroke="'+colors[i%colors.length]+
+        '" stroke-width="15" stroke-dasharray="'+size+' '+(100-size)+'" stroke-dashoffset="'+(-offset)+
+        '" transform="rotate(-90 60 60)"><title>'+esc(name+" "+numeric(value))+'</title></circle>';
+      offset+=size;return ring;
+    }).join("")+'<text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13">'+esc(numeric(total))+'</text></svg>'+
+    '<div class="legend">'+slices.map(([name,v],i)=>'<span><i style="background:'+colors[i%colors.length]+'"></i>'+esc(name+" "+numeric(v))+'</span>').join("")+'</div></div>';
+}
+function waterfall(r){
+  const items=[["收入",r.revenue],["平台",-r.platform],["货品包装",-r.procurement-r.packaging],
+    ["物流履约",r.transportation===null?null:-r.transportation-r.fulfillment],
+    ["售后",r.afterCost===null?null:-r.afterCost],["广告",r.adCost===null?null:-r.adCost]];
+  if(r.contribution===null) return note("补齐费用或广告假设后显示瀑布图。");
+  let current=0;
+  const segments=items.map(([label,delta])=>{const start=current;current+=delta;return [label,start,current,delta];});
+  segments.push(["贡献",0,current,current]);
+  const low=Math.min(0,...segments.flatMap(s=>s.slice(1,3))),high=Math.max(1,...segments.flatMap(s=>s.slice(1,3)));
+  const y=v=>24+(high-v)/(high-low)*106;
+  return '<svg class="chart" viewBox="0 0 420 163" role="img" aria-label="收入与费用瀑布图，人民币">'+
+    '<path class="gridline" d="M8 '+y(0)+'H412"/>'+segments.map(([label,from,to,delta],i)=>{
+      const x=12+i*58, top=Math.min(y(from),y(to));
+      return '<g><title>'+esc(label+" "+money(delta))+'</title><rect x="'+x+'" y="'+top+'" width="39" height="'+
+        Math.max(1,Math.abs(y(from)-y(to)))+'" rx="3" fill="'+(delta>=0?colors[0]:colors[3])+'"/>'+
+        '<text x="'+(x+19.5)+'" y="'+(top-4)+'" text-anchor="middle">'+esc(n(delta))+'</text>'+
+        '<text x="'+(x+19.5)+'" y="151" text-anchor="middle">'+label+'</text></g>';
+    }).join("")+'</svg>';
+}
+function curve(path,values,label){
+  const s=E.copy(p);
+  if(path==="ad.share") s.ad.mode="orders";
+  const points=values.map(value=>{set(s,path,value);return [value,E.calculate(s).contribution];});
+  const valid=points.filter(([,v])=>Number.isFinite(v));
+  if(!valid.length) return note("当前假设下缺少可计算的广告成本。");
+  const low=Math.min(0,...valid.map(([,v])=>v)),high=Math.max(1,...valid.map(([,v])=>v));
+  const x=index=>44+350*index/(points.length-1),y=value=>13+103*(high-value)/(high-low);
+  let drawing="";
+  points.forEach(([value,v],i)=>{
+    if(!Number.isFinite(v)) return;
+    drawing+=(i&&Number.isFinite(points[i-1][1])?"L":"M")+x(i)+" "+y(v)+" ";
+  });
+  return '<svg class="chart" viewBox="0 0 415 150" role="img" aria-label="'+esc(label)+'"><path class="gridline" d="M44 '+y(0)+
+    'H394"/><text x="0" y="'+(y(0)+3)+'">¥0</text><text x="0" y="13">'+esc(n(high))+'</text><text x="0" y="116">'+esc(n(low))+
+    '</text><path d="'+drawing+'" fill="none" stroke="'+colors[0]+'" stroke-width="2.5"/>'+
+    points.map(([value,v],i)=>(Number.isFinite(v)?'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+colors[0]+'"><title>'+
+      esc(n(value)+" / "+money(v))+'</title></circle>':"")+'<text x="'+x(i)+'" y="140" text-anchor="middle">'+esc(n(value))+'</text>').join("")+
+    '</svg>';
+}
+function summary(r){
+  return metrics([
+    ["商品单价",usd(p.price)],["每件采购包装及物流",money(r.rawCost===null?null:r.rawCost/p.qty)],
+    ["广告前贡献 / 单",money(r.before),sign(r.before)],["广告前贡献率",pct(E.div(r.before,r.revenue))],
+    ["广告后贡献 / 单",money(r.contribution),sign(r.contribution)],["广告后贡献率",pct(E.div(r.contribution,r.revenue))],
+    ["广告订单 CPA",money(r.cpa===null?null:r.cpa*p.fx)],["ACOS / TACOS",pct(r.adACOS)+" / "+pct(r.tacos)],
+    ["盈亏平衡 CPC",usd(E.targetCPC(p,r,0),3)],["目标拿货上限 / 件",money(E.purchaseCap(p,p.target))],
+    ["月度经营利润",money(r.month),sign(r.month)],["月度经营利润率",pct(r.monthRate)]
+  ]);
+}
+function profitDetails(r){
+  const monthlyCost=r.month===null?null:r.revenue*p.monthOrders-r.month;
+  return table(["口径","金额"],[
+    ["净销售收入 / 单",r.revenue],["平台变动费用 / 单",r.platform],["其中佣金 / 单",r.referral],["采购及加工 / 单",r.procurement],
+    ["包装 / 单",r.packaging],["国际物流或头程 / 单",r.transportation],["FBA 履约及仓储等 / 单",r.fulfillment],
+    ["预期售后损失 / 单",r.afterCost],["广告前贡献 / 单",r.before],["广告成本 / 单",r.adCost],
+    ["广告后贡献 / 单",r.contribution],["广告后贡献 / 件",E.div(r.contribution,p.qty)],
+    ["月总收入",r.revenue*p.monthOrders],["月总成本",monthlyCost],["月广告支出",r.adSpend],
+    ["月分摊固定费用",r.monthlyFixed],["当月额外费用",r.monthlyExtra],["月度经营利润",r.month],
+    ...(p.taxEnabled?[["估算所得税",r.tax],["税后月利润",r.netMonth]]:[])
+  ].map(([label,v])=>line(label,money(v))).join(""));
+}
+function dashboard(r){
+  const model=mode=>E.calculate({...p,mode});
+  const rank=allPlans().map(({s})=>[s.code||s.name,E.calculate(s).month]).filter(([,v])=>v!==null).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const ratio=p.goal>0&&r.month!==null?r.month/p.goal:null;
+  return card("关键指标",summary(r))+
+    '<div class="charts">'+card("收入与成本瀑布 · RMB / 单",waterfall(r))+
+    card("成本构成 · RMB / 单",donut([["采购及包装",r.procurement+r.packaging],["物流",r.transportation],["平台",r.platform],
+      ["履约",r.fulfillment],["售后",r.afterCost],["广告",r.adCost]],"正费用构成")+
+      note("环形图以正费用总额为分母。利润、亏损和负费用调整在瀑布及明细中列示。"))+
+    card("广告与自然订单",r.share===null?note("当前流量结构没有可估计的订单。"):donut([
+      ["广告归因",r.share],["自然",1-r.share]],"订单结构",pct))+
+    card("月度利润目标",metrics([["目标",money(p.goal)],["进度",pct(ratio)]])+
+      '<div class="bar" aria-hidden="true"><span style="width:'+Math.min(100,Math.max(0,(ratio??0)*100))+'%"></span></div>'+
+      note("当前经营利润 "+money(r.month)))+
+    card("CPC 与单笔利润 · RMB",curve("ad.cpc",[0,.25,.5,1,1.5,2,3,Math.max(p.ad.cpc,4)],"CPC 与利润"))+
+    card("广告 CVR 与单笔利润 · RMB",curve("ad.cvr",[1,3,5,8,10,15,20],"广告转化率与利润"))+
+    card("广告订单占比与单笔利润 · RMB",curve("ad.share",[0,20,40,60,80,100],"广告订单占比与利润"))+
+    card("同参数 FBA / FBM 履约 · RMB",chartBars(["FBM","FBA"].map(mode=>{
+      const r=model(mode);return [mode,r.transportation===null?null:r.transportation+r.fulfillment];
+    }),"履约模式对比")+note("未填 FBA 费用的情况下，FBA 结果仅反映已录入成本。"))+
+    card("方案月利润排行 · RMB",chartBars(rank,"方案月利润"))+
+    card("CPC × CVR 盈亏热力图",heatTable({kind:0,metric:"unit",points:4,offset:true,compact:true}))+
+    '</div>';
+}
+function fbaResult(r){
+  return card("库存、补货与资金",metrics([
+    ["整批头程",money(r.freight.batch)],["头程 / 件",money(r.freight.unit)],["到岸成本 / 件",money(r.landed)],
+    ["首批库存资金",money(r.initial)],["预计售罄",n(r.cover)+" 天"],["年周转次数",n(r.turns)],
+    ["月库存资金成本",money(r.tied)],["滞销情景损失",money(r.stale)],["距离补货",n(r.reorder)+" 天"],
+    ["预计补货数量",n(r.orderQty)+" 件"],["预计资金回收",n(r.recovery)+" 天"],["月利润 / 首批资金",pct(r.roi)]
+  ])+note("回收周期按当前日销量和广告后贡献估算，未计固定费及回款延迟。首批投入、滞销损失和资金占用单独列示。"));
+}
+function adResult(r){
+  const a=p.ad, clicks=a.clicks||a.views*a.ctr/100;
+  const actualSpend=clicks*a.cpc;
+  const budget=a.monthBudget||a.dayBudget*p.days;
+  const budgetOrders=budget===0?0:a.cpc===0?null:budget/a.cpc*r.adCVR;
+  const goalCPC=E.targetCPC(p,r,p.target);
+  const breakevenCPA=r.before!==null&&r.share>0?r.before/p.fx/r.share:null;
+  const required=(target)=>{
+    if(r.share===0||r.before===null||r.share===null)return null;
+    if(r.before<target||r.before===target&&a.cpc>0)return null;
+    if(a.cpc===0)return 0;
+    if(a.mode==="traffic"){
+      const traffic=a.traffic/100;
+      return traffic>0 ? Math.max(0,(a.cpc*p.fx*traffic/(r.before-target)-(1-traffic)*a.organicCVR/100)/traffic) : null;
+    }
+    return E.div(a.cpc*p.fx*r.share,r.before-target);
+  };
+  const maxShare=r.before===null||r.cpa===null?null:r.cpa===0?(r.before>=p.target?1:0):Math.min(1,Math.max(0,(r.before-p.target)/(r.cpa*p.fx)));
+  const flow=a.mode==="traffic"?a.traffic/100:null;
+  return card("归因、广告成本与预算",metrics([
+    ["广告流量 / 自然流量",pct(flow)+" / "+pct(flow===null?null:1-flow)],["广告订单占比",pct(r.share)],
+    ["CPA · 每笔广告获客",money(r.cpa===null?null:r.cpa*p.fx)],["平均广告费 / 总订单",money(r.adCost)],
+    ["日 / 月预计广告订单",n(r.dayAds)+" / "+n(r.adOrders)],["月预计自然订单",n(r.organicOrders)],
+    ["日 / 月预计广告花费",money(r.adSpend===null?null:r.adSpend/p.days)+" / "+money(r.adSpend)],
+    ["ACOS · 广告销售成本占比",pct(r.adACOS)],["TACOS · 总销售广告成本占比",pct(r.tacos)],
+    ["ROAS · 广告支出回报",n(r.roas)],["月预算下广告订单期望",n(budgetOrders)],["单笔广告订单所需点击",n(E.div(1,r.adCVR))],
+    ["实测日点击 / 日订单",n(clicks)+" / "+n(a.orders)],["按实测点击估算日支出",money(actualSpend*p.fx)],
+    ["实测 CVR（填日点击和订单）",pct(a.clicks>0?E.div(a.orders,a.clicks):null)],
+    ["按实测日订单估算日归因销售",money(a.orders*r.averageAdOrder*p.fx)],["日广告归因件数",n(a.orders*a.adQty)]
+  ])+note("预计广告订单属于模型期望值。实测点击为 0 且填有曝光时，日点击按广告点击率估计。"))+
+  card("广告盈亏边界",metrics([
+    ["盈亏平衡 ACOS",pct(E.div(breakevenCPA,r.averageAdOrder))],["盈亏平衡 TACOS",pct(E.div(r.before,r.revenue))],
+    ["盈亏平衡 CPC",usd(E.targetCPC(p,r,0),3)],["盈亏平衡 CVR",pct(required(0))],
+    ["目标利润 CPC 上限",usd(goalCPC,3),sign(goalCPC)],["目标利润 CVR 下限",pct(required(p.target))],["目标允许最高广告订单占比",pct(maxShare)]
+  ])+note(p.ad.mode==="traffic"?"广告流量模式下，CVR 门槛通过固定流量结构重新求解，详见公式页。":"要求的 CVR 超过 100% 时，当前条件不可达。"));
+}
+function reverseResults(r){
+  const cap=E.purchaseCap(p,p.target);
+  const active=p.after.mode==="detailed"?1-p.after.cancelRate/100:1;
+  const ship=r.contribution===null||r.transportation===null||active<=0?null:r.transportation+(r.contribution-p.target)/active;
+  const grams=E.weightCap(p,ship);
+  const excess=grams===null?null:Math.max(0,r.shipping.grams-grams);
+  return card("采购与物流上限",metrics([
+    ["保本采购 / 件",money(E.purchaseCap(p,0))],["目标采购 / 件",money(cap),sign(cap)],
+    ["保守 CVR 采购上限 / 件",money(E.purchaseCap(p,p.target,p.conservativeCVR))],
+    ["改善 CVR 采购上限 / 件",money(E.purchaseCap(p,p.target,p.improvedCVR))],
+    ["最大物流或头程 / 单",money(ship),sign(ship)],["最大计费重量",grams===null?"—":n(grams)+" g"],
+    ["当前超出上限（计费重量）",excess===null?"—":n(excess)+" g"],["达标需减少计费重量",excess===null?"—":n(excess)+" g"]
+  ])+(cap<0?'<p class="negative footnote">当前经营条件下，即使采购成本为 0 也无法达到目标利润。每件缺口 '+esc(money(-cap))+'。</p>':"")+
+  note("重量上限受最低计费、进位、阶梯及体积重约束。按件固定和手填费用没有可反推的重量上限。"))+
+  card("售价下限与 CPC 上限",table(["目标","最低商品单价（USD）","最高 CPC（USD）"],
+    [["盈亏平衡",0],["每单 ¥10",10],["每单 ¥20",20],["每单 ¥30",30],["每单 ¥50",50],["自定义",p.target]]
+    .map(([label,target])=>"<tr><th>"+label+"</th><td>"+usd(E.solvePrice(p,target))+"</td><td>"+usd(E.targetCPC(p,r,target),3)+"</td></tr>").join("")+
+    "<tr><th>目标利润率 "+pct(p.targetMargin/100)+"</th><td>"+usd(E.solvePrice(p,0,p.targetMargin))+"</td><td>—</td></tr>")+
+    note("CPC 限额用当前广告订单占比与转化率。负上限意味着即使广告免费也无法达标。"));
+}
+function monthResult(r){
+  const g=E.monthlyGoal(p,r);
+  const counts=[...new Set([1,3,5,10,20,30,50,p.links])].sort((a,b)=>a-b);
+  return card("达标所需订单与资金",metrics([
+    ["目标月订单量",n(g.orders)],["平均日订单量",n(E.div(g.orders,p.days))],["平均每个链接月单量",n(E.div(g.orders,p.links))],
+    ["月广告订单",n(g.ads)],["月自然订单",n(g.organic)],["所需广告点击",n(g.clicks)],["所需广告预算",money(g.spend)],
+    ["所需月销售额",money(g.orders===null?null:g.orders*r.revenue)],["月采购包装资金",money(g.purchase)],
+    ["月国际物流或头程",money(g.transport)],["进货、物流与广告现金需求",money(g.cash)]
+  ])+(g.orders===null?'<p class="negative footnote">请先核实广告后单笔贡献利润。贡献为零或负数时，扩大销量无法实现正利润目标。</p>':"")+
+  note("现金需求按资金覆盖天数折算采购、物流、广告支出，再加 FBA 首批到岸库存投入。回款期和其他支出请另行核对。"))+
+  card("按有效商品链接数拆分",table(["链接数","每链接 / 月","每链接 / 日"],
+    counts.map(value=>"<tr><th>"+value+"</th><td>"+n(E.div(g.orders,value))+"</td><td>"+n(E.div(g.orders,value*p.days))+"</td></tr>").join("")));
+}
+const heatTypes=[
+  ["CPC × 广告转化率","ad.cpc","ad.cvr","CPC · USD","广告 CVR · %"],
+  ["商品售价 × 采购成本","price","proc","售价 · USD","采购 · RMB / 件"],
+  ["商品售价 × CPC","price","ad.cpc","售价 · USD","CPC · USD"],
+  ["商品重量 × 采购成本","weight","proc","净重 · g / 件","采购 · RMB / 件"],
+  ["广告订单占比 × CPC","ad.share","ad.cpc","广告订单占比 · %","CPC · USD"],
+  ["广告订单占比 × 转化率","ad.share","ad.cvr","广告订单占比 · %","广告 CVR · %"],
+  ["汇率 × 商品售价","fx","price","USD / RMB","售价 · USD"],
+  ["月订单量 × 单笔贡献","monthOrders","manualProfit","月订单量","单笔贡献 · RMB"]
+];
+const heatAxis={
+  "ad.cpc":()=>[0,Math.max(1,p.ad.cpc*1.5)],"ad.cvr":()=>[1,15],"ad.share":()=>[0,100],
+  price:()=>p.price?[p.price*.6,p.price*1.4]:[15,45],proc:()=>[0,Math.max(25,p.costs[0].value*2)],
+  weight:()=>[50,500],fx:()=>[Math.max(.1,p.fx-1),p.fx+1],
+  monthOrders:()=>[0,Math.max(100,p.monthOrders*2)],manualProfit:()=>[-10,60]
+};
+const axes=kind=>[...heatAxis[heatTypes[kind][1]](),...heatAxis[heatTypes[kind][2]]()].map(x=>Math.round(x*100)/100);
+function heatScenario(kind,x,y){
+  const current=E.copy(p), [,pathX,pathY]=heatTypes[kind];
+  let manual;
+  [[pathX,x],[pathY,y]].forEach(([path,value])=>{
+    if(path==="proc") Object.assign(current.costs[0],{value,currency:"CNY",enabled:true});
+    else if(path==="weight"){const route=current.routes[current.route];route.net=value;if(route.basis==="manual")route.basis="greater";}
+    else if(path==="manualProfit") manual=value;
+    else {set(current,path,value);if(path==="ad.share")current.ad.mode="orders";}
+  });
+  const r=E.calculate(current);
+  if (manual!==undefined){
+    const base=manual*current.monthOrders-r.monthlyFixed-r.monthlyExtra;
+    r.month=base;
+    r.contribution=manual;
+  }
+  return {current,r,manual};
+}
+function heatTable({kind=heatKind,metric=heatMetric,points=7,compact=false}={}){
+  const [xmin,xmax,ymin,ymax]=!compact&&heatBounds?heatBounds:axes(kind);
+  const valid=[xmin,xmax,ymin,ymax].every(Number.isFinite)&&xmin<=xmax&&ymin<=ymax&&
+    [heatTypes[kind][1],heatTypes[kind][2]].every((path,i)=>{
+      const min=i?ymin:xmin,max=i?ymax:xmax;
+      return path==="manualProfit"||validNumber(min,path.split(".").at(-1))&&validNumber(max,path.split(".").at(-1));
+    });
+  if(!valid)return note("请输入有效的坐标范围。比例限定 0–100，汇率须大于零。");
+  const seq=(low,high)=>Array.from({length:points},(_,i)=>Math.round((low+(high-low)*i/(points-1))*100)/100);
+  const xs=seq(xmin,xmax),ys=seq(ymin,ymax);
+  return scroll('<table class="heat"><thead><tr><th>'+esc(heatTypes[kind][4]+" ↓ / "+heatTypes[kind][3]+" →")+'</th>'+
+    xs.map(x=>'<th scope="col">'+n(x)+'</th>').join("")+'</tr></thead><tbody>'+ys.map(y=>'<tr><th scope="row">'+n(y)+'</th>'+
+    xs.map(x=>{
+      const {r,current,manual}=heatScenario(kind,x,y);
+      const value={unit:r.contribution,margin:E.div(r.contribution,r.revenue),month:r.month,
+        cap:manual===undefined&&metric==="cap"?E.purchaseCap(current,current.target):null,break:r.contribution}[metric];
+      const above=metric==="month"?r.month:r.contribution;
+      const target=metric==="month"?p.goal:p.target;
+      const coloring=above===null?"":above<0?"loss":above<target?"under":above>target*1.25?"above":"on";
+      const result=value===null?"—":metric==="break"?(value>=0?"盈利 / 保本":"亏损"):metric==="margin"?pct(value):n(value);
+      return '<td><button class="'+coloring+'" data-action="heat-cell" data-kind="'+kind+'" data-x="'+x+'" data-y="'+y+
+        '" aria-label="'+esc(x+" / "+y+"，结果 "+result)+'">'+result+'</button></td>';
+    }).join("")+'</tr>').join("")+'</tbody></table>');
+}
+function heatControls(){
+  const bounds=heatBounds??axes(heatKind);
+  return select('data-action="heat-kind"',heatTypes.map(([name],i)=>[i,name]),heatKind,"热力图参数组合")+
+    select('data-action="heat-metric"',[["unit","单笔利润 · RMB"],["margin","利润率"],["month","月利润 · RMB"],
+      ["cap","采购上限 · RMB / 件"],["break","盈亏平衡"]],heatMetric,"热力图指标")+
+    grid(bounds.map((value,i)=>'<label class="field"><span>'+["横轴最小值","横轴最大值","纵轴最小值","纵轴最大值"][i]+
+      '</span><input type="number" step="any" data-bound="'+i+'" value="'+value+'"></label>').join(""))+
+    note("月销量 × 单笔贡献中的贡献是手工假设，采购上限对这组情景不适用。");
+}
+function heatDetails(){
+  if(!heatSelection)return note("选择任意单元格查看该情景。");
+  const {kind,x,y}=heatSelection,{r,current,manual}=heatScenario(kind,x,y);
+  const [, , ,xLabel,yLabel]=heatTypes[kind];
+  return card("已选情景",metrics([
+    [xLabel,n(x)],[yLabel,n(y)],["商品价格",usd(current.price)],["主采购成本 / 件",money(current.costs[0].value*(current.costs[0].currency==="USD"?current.fx:1),current.fx)],
+    ["物流 / 单",money(r.transportation,current.fx)],["计费克重",n(r.shipping.grams)],["汇率",n(current.fx)],
+    ["月订单",n(current.monthOrders)],["CPC / CVR",usd(current.ad.cpc)+" / "+pct(current.ad.cvr/100)],
+    ["广告订单占比",pct(r.share)],["单笔利润",money(r.contribution,current.fx)],["月利润",money(r.month,current.fx)]
+  ])+button("apply-heat","将情景应用至当前方案","primary")+note(manual===undefined?"应用会更新当前方案对应输入。":"应用会更新月订单量，并将手工单笔贡献带入月度目标。")+
+    details("完整情景参数",'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(current,null,2))+'</pre>'));
+}
+function allPlans(){
+  return state.products.flatMap(product=>product.scenarios.map(s=>({product,s})));
+}
+const comparisonHeaders=["编号","产品 / 方案","模式","售价","拿货 / 件","计费重量","物流 / 单","CPC","CVR","广告订单占比",
+ "广告前 / 单","广告后 / 单","目标采购上限","保本 CPC","月利润","首批库存 / FBM 周转估计","状态"];
+function comparisonValues(s){
+  const r=E.calculate(s), cost=s.costs[0];
+  return [s.code,s.name+" / "+s.scenario,s.mode,usd(s.price),money(E.costValue(cost,1,s.fx),s.fx),
+    s.mode==="FBM"?n(r.shipping.grams)+" g":"—",money(r.transportation,s.fx),usd(s.ad.cpc),pct(s.ad.cvr/100),pct(r.share),
+    money(r.before,s.fx),money(r.contribution,s.fx),money(E.purchaseCap(s,s.target),s.fx),usd(E.targetCPC(s,r,0),3),
+    money(r.month,s.fx),money(s.mode==="FBA"?r.initial:operatingCapital(s,r),s.fx),s.goodsStatus];
+}
+function operatingCapital(s,r){
+  if(r.rawCost===null||r.adCost===null)return null;
+  return (r.rawCost+r.adCost)*s.monthOrders*s.cashDays/s.days;
+}
+function compared(){
+  const all=allPlans(), modes=["FBM","FBA"];
+  return [0,1].map(i=>{
+    const mode=modes[i];
+    const picked=all.find(({s})=>s.id===compareIds[mode]&&s.mode===mode);
+    if(picked)return [picked.s,false];
+    if(p.mode===mode)return [p,false];
+    return [{...E.copy(p),mode},true];
+  });
+}
+function compareView(){
+  const plans=allPlans();
+  const comps=compared();
+  return layout(card("模式方案",["FBM","FBA"].map(mode=>{
+    const items=[["","当前参数（使用所选履约方式）"],...plans.filter(({s})=>s.mode===mode).map(({s})=>[s.id,s.name+" · "+s.scenario])];
+    return '<label class="field"><span>'+mode+'</span>'+select('data-compare="'+mode+'"',items,compareIds[mode],mode+"方案")+'</label>';
+  }).join("")+note("双模式对照可复用当前参数，也可以选择已保存的独立方案。使用当前参数时，请在各自模式页补齐实际费用。")),
+  card("横向对照",table(comparisonHeaders,comps.map(([s,model])=>"<tr>"+comparisonValues(s).map((v,i)=>
+    "<td>"+esc(i===1&&model?v+"（切换履约假设）":v)+"</td>").join("")+"</tr>").join("")))+
+  card("关键费用 · RMB / 单",chartBars(comps.flatMap(([s])=>{const r=E.calculate(s);return [
+    [s.mode+" 物流",r.transportation],[s.mode+" 履约",r.fulfillment],[s.mode+" 广告",r.adCost],[s.mode+" 贡献",r.contribution]
+  ];}),"双模式关键费用")));
+}
+function productList(){
+  const filtered=allPlans().filter(({s})=>[s.name,s.code,s.asin,s.sku,s.scenario].join(" ").toLowerCase().includes(query.toLowerCase())&&
+    (!statusFilter||s.goodsStatus===statusFilter));
+  const score=s=>{
+    const r=E.calculate(s);
+    return {profit:r.contribution,margin:E.div(r.before,r.revenue),cpc:E.targetCPC(s,r,0),
+      month:r.month,capital:s.mode==="FBA"?r.initial:operatingCapital(s,r)}[sortBy]??-Infinity;
+  };
+  filtered.sort((a,b)=>sortBy==="name"?a.s.name.localeCompare(b.s.name,"zh"):score(b.s)-score(a.s)||0);
+  return table(["选择","商品 / 场景","预计月利润","管理"],filtered.map(({s,product})=>
+    '<tr><td><input type="checkbox" aria-label="比较 '+esc(s.name+" "+s.scenario)+'" data-select="'+s.id+'"'+(selected.has(s.id)?" checked":"")+
+    '></td><td>'+esc(s.code+" "+s.name+" · "+s.scenario)+(product.example?' <span class="badge">示例数据</span>':"")+
+    '</td><td>'+esc(money(E.calculate(s).month,s.fx))+'</td><td><button class="btn" data-product="'+product.id+'" data-scenario="'+s.id+'">打开</button></td></tr>'
+  ).join(""))+(filtered.length?"":note("没有匹配的方案。"));
+}
+function productComparison(){
+  const comps=allPlans().filter(({s})=>selected.has(s.id));
+  return card("已选方案 "+comps.length,comps.length?
+    table(comparisonHeaders,comps.map(({s})=>"<tr>"+comparisonValues(s).map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join(""))+
+    button("csv-selected","导出已选 CSV"):note("在商品列表勾选方案进行横向对比。"));
+}
+function shippingResults(r){
+  const s=r.shipping;
+  return card("当前线路测算",metrics([
+    ["整票实重",n(s.actual)+" g"],["体积重量",n(s.volume)+" g"],["计费重量",n(s.grams)+" g"],
+    ["基础报价",money(s.base)],["附加费",money(s.extras)],["整票合计",money(s.total)]
+  ])+note("实重 =（净重 + 配件）× 件数 + 票件包装。体积重按整票尺寸计算，再应用最低重量与进位。"))+
+  card("当前商品的线路对比",table(["线路","计费重量","基础费用","附加费","总费用 / 票"],p.routes.map(route=>{
+    const s=E.logistics(route,p.qty,p.fx);
+    return "<tr>"+[route.name,n(s.grams)+" g",money(s.base),money(s.extras),s.total===null?"未报价":money(s.total)].map(x=>"<td>"+esc(x)+"</td>").join("")+"</tr>";
+  }).join("")));
+}
+function formulaView(){
+  return card("利润、税费及折扣",'<ul class="formulas"><li>订单净销售额 = 折后商品小计 + 买家运费 + 定制及配件加价 + 其他销售收入。折扣后允许选配叠加 Coupon。Amazon 代收代缴的销售税不进入模型。</li><li>销售佣金 = max（佣金基数 × 佣金率，每件最低佣金 × 件数）。佣金基数包含折后商品、买家运费及定制和配件加价。月租、软件及其他固定费用按方案分摊比例计入月经营利润。</li><li>广告前贡献 = 净销售收入 − 平台变动费用 − 采购包装 − 物流履约 − 预期售后损失。广告后贡献率用订单净销售收入做分母。月利润率用月订单净销售额做分母。</li><li>月经营利润 = 广告后平均订单贡献 × 月订单量 − 月固定分摊 − 当月费用。所得税估算仅对正月经营利润应用手工输入税率。</li></ul>')+
+    card("广告、价格与情景",'<ul class="formulas"><li>CPA = CPC ÷ 广告 CVR。每订单平均广告费 = CPA × 广告订单占比。ACOS = CPA ÷ 广告客单价。TACOS = 平均广告费 ÷ 总体客单价。ROAS = 广告客单价 ÷ CPA。</li><li>令 T 为广告流量比例，A 为广告 CVR，O 为自然 CVR。广告归因订单占比 = T × A ÷ [T × A + (1 − T) × O]。以相同口径的点击或访问量计算。流量模式下广告 CVR 变化会重新估算订单占比。</li><li>保本与目标 CPC =（广告前贡献 − 目标贡献）× 广告 CVR ÷ 广告订单占比。上下限以美元输出。流量模式下每单广告费按 CPC × T ÷ [T × A + (1 − T) × O] 反推 CVR。</li><li>采购上限只移除主采购项并保留其他成本。价格反推按原公式反复求值，以美元分为最小单位向上取整。</li><li>CVR 为零且 CPC 大于零时无法估算付费获客。零销售额、零广告花费或无有效分母的比值以 — 表示。</li></ul>')+
+    card("物流、售后与库存",'<ul class="formulas"><li>FBM 体积重量（kg）= 长 × 宽 × 高 ÷ 体积重系数。FBA 头程按整批总费用乘本品单件对总体量的比例。如按数量分摊，单位费用是整批总费用除以整批件数。</li><li>售后期望损失 = 各互斥异常情景的发生率 × 增量损失之和。取消在履约前发生。定制商品与普通商品可采用不同回收价值。实际在物流报价中已发生的费用须避免重复预留。</li><li>首批资金 = 首批件数 × 单件到岸价。资金占用按平均库存 × 单件到岸价 × 年化成本 × 当月天数 / 365。ROI 以月经营利润除以首批到岸资金。</li><li>补货倒计时 = 当前覆盖天数 − 采购生产、运输与入仓周期 − 安全天数，最小为零。补货建议可再覆盖计划周转天数。缺少日销假设时，无法给出有效补货时间。</li></ul>');
+}
+function settingsView(){
+  return card("数据备份与迁移",'<div class="actions">'+button("backup","导出全部 JSON","primary")+button("import","导入 JSON")+
+    button("csv","导出方案 CSV")+button("sample-backup","导出模拟案例 JSON")+'</div>'+
+    note("导入校验通过后会替换当前记录。请先备份。CSV 适合 Excel 查阅，JSON 用于恢复完整方案。默认计算器不联网。"))+
+  card("浏览器本地存储",note("数据按浏览器与页面来源保存。本地 HTML、线上地址、不同设备与无痕窗口的数据可能各自独立。建议定期导出 JSON。")+
+    note("手机本地 HTML 的运行取决于文件打开方式。使用具备 JavaScript 的浏览器打开；系统文件预览可能仅展示静态内容。")+
+    '<div class="actions footnote">'+button("reset-scenario","恢复当前方案默认值")+button("delete-samples","删除全部示例","danger")+
+    button("clear","清空本地数据","danger")+'</div>');
+}
+function show(){
+  active=state.products.find(x=>x.id===state.active)??state.products[0];
+  p=active.scenarios.find(s=>s.id===state.scenario)??active.scenarios[0];
+  state.active=active.id;state.scenario=p.id;
+  const [,title,subtitle]=labels.find(([key])=>key===section);
+  document.documentElement.dataset.theme=state.theme;
+  $("title").textContent=title;
+  $("subtitle").textContent=subtitle;
+  $("nav").innerHTML=labels.map(([key,label])=>'<button data-section="'+key+'"'+(section===key?' aria-current="page"':"")+'>'+label+'</button>').join("");
+  $("toolbar").innerHTML=select('data-action="pick-product"',state.products.map(product=>[product.id,product.scenarios[0].name+
+    (product.example?" · 示例":"")]),active.id,"当前商品")+
+    select('data-action="pick-scenario"',active.scenarios.map(s=>[s.id,s.scenario+" · "+s.mode]),p.id,"当前经营方案")+
+    select('data-action="currency"',[["both","人民币 + 美元"],["CNY","仅人民币"],["USD","仅美元"]],state.currency,"显示币种")+
+    button("theme",state.theme==="light"?"深色":"浅色")+button("professional",state.professional?"专业模式":"基础模式");
+  const r=E.calculate(p);
+  let view;
+  if(section==="dashboard") view=layout(
+    card("当前方案",basic()+fields([["mode","履约模式",choice(["FBM","FBA"])],["target","目标贡献（RMB / 单）"]])+
+      '<div class="actions footnote">'+button("new-product","新建产品")+button("scenario","复制为新方案")+'</div>'+
+      (p.mode==="FBM"?details("直发报价",routeFields()):fbaFields())+
+      (state.professional?commercial()+afterFields():""))+card("广告假设",adFields(false)), result("live",dashboard(r)));
+  if(section==="fbm"||section==="fba"){
+    const mode=section.toUpperCase();
+    if(p.mode!==mode){
+      const match=active.scenarios.find(s=>s.mode===mode);
+      view=card(mode+" 经营方案",note("当前方案为 "+p.mode+"。可打开本商品已有的 "+mode+" 方案，或复制当前参数建立另一套方案。")+
+        '<div class="actions footnote">'+(match?button("open-mode","打开已有 "+mode+" 方案"):"")+
+        button("create-mode","创建 "+mode+" 方案","primary")+'</div>');
+    }else view=layout(card("商品收入与采购",basic()+commercial()+afterFields())+
+      card(mode==="FBM"?"FBM 直发物流":"FBA 头程、费用与库存",mode==="FBM"?routeFields():fbaFields())+
+      card("广告假设",adFields(state.professional)),
+      result("live",card("关键指标",summary(r))+card("利润明细",profitDetails(r))+
+      (mode==="FBA"?fbaResult(r):shippingResults(r))));
+  }
+  if(section==="ads")view=layout(card("投放参数",adFields(true)+fields([["target","目标贡献（RMB / 单）"],["monthOrders","月总订单量"],["days","月天数"]])),
+    result("live",adResult(r)));
+  if(section==="price")view=layout(card("共用输入与目标",basic()+fields([["target","目标贡献（RMB / 单）"],["targetMargin","目标贡献率（%）"],
+      ["conservativeCVR","保守 CVR（%）"],["improvedCVR","改善 CVR（%）"]])+commercial())+
+      card("广告假设",adFields(false))+(p.mode==="FBM"?card("物流",routeFields()):card("FBA 成本",fbaFields())),result("live",reverseResults(r)));
+  if(section==="monthly")view=layout(card("月利润与经营参数",fields([
+    ["goal","月经营利润目标（RMB）"],["links","有效商品链接数"],["days","月天数"],["cashDays","资金覆盖天数"],
+    ["goalOverride","使用手填单笔贡献"],["goalContribution","手填广告后贡献（RMB / 单）"],["price","商品单价（USD）"],
+    ["monthlyFee","月租示例（USD）"],["software","软件月费（USD）"],["fixedOther","其他月固定费（USD）"],["fixedShare","固定费用分摊（%）"]
+  ])+note("默认使用当前产品的广告后贡献。勾选后可模拟多产品的平均贡献。"))+
+    card("广告假设",adFields(false)),result("live",monthResult(r)));
+  if(section==="shipping")view=layout(card("FBM 线路报价",fields([["qty","平均每单件数"],["fx","美元兑人民币"]])+routeFields()),
+    result("live",shippingResults(r)));
+  if(section==="heat")view=layout(card("坐标与指标",heatControls()),result("live",
+    card(heatTypes[heatKind][0],heatTable()+note("红色为亏损，黄色为低于目标，浅绿为达到目标，深绿为超过目标 25%。")))+result("heat-detail",heatDetails()));
+  if(section==="compare")view=compareView();
+  if(section==="products")view=layout(card("当前产品 / 方案",fields([
+      ["name","产品名称"],["code","产品编号"],["scenario","方案名称"],["mode","经营模式",choice(["FBM","FBA"])],
+      ["goodsStatus","经营状态",choice(statusOptions)]
+    ])+commercial()+'<div class="actions footnote">'+button("new-product","新建商品","primary")+button("duplicate-product","复制商品")+
+      button("scenario","复制为独立情景")+button("delete-scenario","删除此方案","danger")+button("delete-product","删除此商品","danger")+'</div>'),
+    card("商品及情景列表",'<div class="grid"><label class="field"><span>搜索商品或编号</span><input data-search value="'+esc(query)+
+      '"></label>'+select('data-action="filter-status"',[["","所有经营状态"],...statusOptions],statusFilter,"按经营状态筛选")+
+      select('data-action="sort-products"',[["name","按名称"],["profit","按单笔利润"],["margin","按广告前贡献率"],
+        ["cpc","按保本 CPC"],["month","按月利润"],["capital","按资金占用"]],sortBy,"方案排序")+
+      '</div>'+result("product-list",productList()))+result("product-comparison",productComparison()));
+  if(section==="data")view=settingsView();
+  if(section==="help")view=formulaView();
+  $("page").innerHTML=view;
+  alertBox(r);
+  save();
+}
+function alertBox(r){
+  const warnings=[];
+  if(initError)warnings.push(initError);
+  if(active.example)warnings.push("示例数据 · 模拟选品参数。入库、报价、销量及广告效果需要独立核实。");
+  if(!p.price)warnings.push("录入商品售价和实际成本即可开始。初始为零的费用代表本方案暂未计入。");
+  if(p.mode==="FBM"&&r.shipping.total===null)warnings.push("当前计费重量超出阶梯报价，或阶梯格式无效。");
+  if(p.mode==="FBA"&&r.freight.unit===null)warnings.push("头程分摊分母或单件份额无效。");
+  if(p.ad.mode==="traffic"&&r.share===null)warnings.push("两种流量按当前转化率均无法产生预计订单。");
+  if(r.adCost===null&&p.ad.cvr===0)warnings.push("广告 CVR 为零，无法估计付费广告订单的获客成本。");
+  if(p.after.mode==="detailed"&&r.badEvents)warnings.push("售后互斥情景发生率合计须低于或等于 100%。");
+  if(r.contribution!==null&&p.price>0&&r.contribution<0)warnings.push("当前情景广告后单笔亏损 "+money(-r.contribution)+"。");
+  $("alerts").innerHTML=warnings.map(msg=>'<div class="notice">'+esc(msg)+'</div>').join("");
+}
+function update(){
+  const r=E.calculate(p);
+  const panes={dashboard:()=>dashboard(r),fbm:()=>card("关键指标",summary(r))+card("利润明细",profitDetails(r))+shippingResults(r),
+    fba:()=>card("关键指标",summary(r))+card("利润明细",profitDetails(r))+fbaResult(r),
+    ads:()=>adResult(r),price:()=>reverseResults(r),monthly:()=>monthResult(r),shipping:()=>shippingResults(r),
+    heat:()=>card(heatTypes[heatKind][0],heatTable()+note("红色亏损，黄色低于目标，浅绿达标，深绿超出目标。"))};
+  if($("live")&&panes[section])$("live").innerHTML=panes[section]();
+  if($("product-list")){$("product-list").innerHTML=productList();$("product-comparison").innerHTML=productComparison();}
+  if($("heat-detail"))$("heat-detail").innerHTML=heatDetails();
+  if(section==="products"){
+    const productOption=$("toolbar").querySelector('[data-action=pick-product] option:checked');
+    const scenarioOption=$("toolbar").querySelector('[data-action=pick-scenario] option:checked');
+    productOption.textContent=active.scenarios[0].name+(active.example?" · 示例":"");
+    scenarioOption.textContent=p.scenario+" · "+p.mode;
+  }
+  alertBox(r);save();
+}
+function structural(){
+  const ordered=[...$("page").querySelectorAll("details")].filter(d=>d.open).map(d=>d.firstElementChild.textContent);
+  show();
+  for(const d of $("page").querySelectorAll("details"))if(ordered.includes(d.firstElementChild.textContent))d.open=true;
+}
+function setActive(product,s){
+  state.active=product.id;state.scenario=s?.id??(product.scenarios[0].id);
+  heatBounds=null;heatSelection=null;show();
+}
+function newProduct(duplicate=false){
+  const source=duplicate?active.scenarios.map(s=>allocate(E.copy(s))):[allocate(E.defaults())];
+  if(duplicate)source.forEach(s=>s.name+="（副本）");
+  const product={id:uid(),example:duplicate&&active.example,scenarios:source};
+  state.products.unshift(product);section="products";setActive(product);
+  tell(duplicate?"商品已复制。":"已建立空白商品。");
+}
+function newScenario(mode){
+  const s=allocate(E.copy(p));
+  s.scenario=mode?mode+" 方案":p.scenario+"（副本）";
+  s.mode=mode??p.mode;
+  active.scenarios.push(s);setActive(active,s);tell("已创建独立方案。");
+}
+function cleanSamples(){
+  const remaining=state.products.filter(product=>!product.example);
+  if(!remaining.length) remaining.push(initial(false).products[0]);
+  state.products=remaining;
+  const target=remaining.find(product=>product.id===active.id)??remaining[0];
+  setActive(target,target.scenarios.find(s=>s.id===state.scenario));
+}
+function download(name,contents,type){
+  const url=URL.createObjectURL(new Blob([contents],{type}));
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csv(onlySelected){
+  const cell=value=>{
+    const s=String(value??"");
+    // Spreadsheet formulas embedded in free-text fields should remain literal.
+    const safe=/^\s*[=+@-]/.test(s)?"'"+s:s;
+    return '"'+safe.replace(/"/g,'""')+'"';
+  };
+  const data=allPlans().filter(({s})=>!onlySelected||selected.has(s.id));
+  const headers=["编号","商品","方案","模式","售价_USD","采购_RMB每件","计费重_g","物流_RMB每单","CPC_USD","CVR_%","广告订单占比_%",
+    "广告前贡献_RMB","广告后贡献_RMB","目标采购上限_RMB","保本CPC_USD","月利润_RMB","资金需求_RMB","状态","示例"];
+  const rows=data.map(({s,product})=>{
+    const r=E.calculate(s);
+    return [s.code,s.name,s.scenario,s.mode,s.price,E.costValue(s.costs[0],1,s.fx),s.mode==="FBM"?r.shipping.grams:null,
+      r.transportation,s.ad.cpc,s.ad.cvr,r.share===null?null:r.share*100,r.before,r.contribution,E.purchaseCap(s,s.target),
+      E.targetCPC(s,r,0),r.month,s.mode==="FBA"?r.initial:operatingCapital(s,r),s.goodsStatus,product.example?"是":"否"];
+  });
+  download("amazon-profit-scenarios.csv","\uFEFF"+[headers,...rows].map(row=>row.map(v=>typeof v==="number"?v:cell(v)).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+}
+function informImport(type){
+  const input=document.createElement("input");
+  input.type="file";input.accept=".json,application/json";
+  input.addEventListener("change",async()=>{
+    const file=input.files[0];
+    if(!file)return;
+    try{
+      if(file.size>20_000_000)throw Error("文件超过 20 MB");
+      const data=JSON.parse(await file.text());
+      if(type==="fees"){
+        if(data.version!==1||!Array.isArray(data.fees)||!data.fees.length||data.fees.length>120)throw Error("费率表结构");
+        const fees=data.fees.map(row=>normalize(row,E.defaults().fba.fees[0],"","FBA费率"));
+        if(confirm("用导入表替换此方案的 FBA 费用？")){p.fba.fees=fees;structural();tell("费率表已导入。");}
+      }else{
+        const next=validate(data);
+        if(confirm("备份校验通过。恢复将替换当前浏览器中的产品与方案，是否继续？")){
+          state=next;protectedStorage=false;initError="";selected.clear();compareIds={FBM:"",FBA:""};
+          heatBounds=null;heatSelection=null;show();tell("备份已恢复。");
+        }
+      }
+    }catch(error){tell("导入失败，现有数据保持原样。请检查 "+error.message+"。",true);}
+  });
+  input.click();
+}
+function editInput(el){
+  const path=el.dataset.path, old=get(p,path), k=path.split(".").at(-1);
+  let value=el.type==="checkbox"?el.checked:typeof old==="number"?Number(el.value):el.value;
+  if(typeof old==="number"&&(!el.value.trim()||!el.checkValidity()||!validNumber(value,k))){
+    el.setAttribute("aria-invalid","true");
+    tell("参数超出允许范围，计算继续采用上一个有效值。",true);
+    return;
+  }
+  el.removeAttribute("aria-invalid");
+  set(p,path,value);
+  if(k==="mode"||["kind","type"].includes(k)){
+    if(path==="after.type"&&value==="percent"&&p.after.reserve>100)p.after.reserve=100;
+    structural();
+  }else{
+    for(const partner of $("page").querySelectorAll("[data-path]")){
+      if(partner===el||partner.dataset.path!==path||partner.type==="checkbox")continue;
+      if(partner.type==="range"&&Number(partner.max)<value)partner.max=value;
+      partner.value=value;
+    }
+    update();
+  }
+  tell("");
+}
+document.addEventListener("input",event=>{
+  const el=event.target;
+  if(el.dataset.path&&el.tagName!=="SELECT"&&el.type!=="checkbox")editInput(el);
+  if(el.hasAttribute("data-search")){query=el.value;$("product-list").innerHTML=productList();}
+  if(el.dataset.bound!==undefined){
+    if(!el.value.trim()||!Number.isFinite(Number(el.value)))return;
+    heatBounds??=axes(heatKind);heatBounds[Number(el.dataset.bound)]=Number(el.value);heatSelection=null;update();
+  }
+});
+document.addEventListener("focusout",event=>{
+  const el=event.target;
+  if(el.dataset.path&&el.getAttribute("aria-invalid")==="true"){
+    el.value=get(p,el.dataset.path);el.removeAttribute("aria-invalid");tell("已恢复上一个有效值。");
+  }
+});
+document.addEventListener("change",event=>{
+  const el=event.target, action=el.dataset.action;
+  if(el.dataset.path&&(el.tagName==="SELECT"||el.type==="checkbox"))editInput(el);
+  if(el.dataset.select){
+    if(el.checked)selected.add(el.dataset.select);else selected.delete(el.dataset.select);
+    $("product-comparison").innerHTML=productComparison();
+  }
+  if(el.dataset.compare){compareIds[el.dataset.compare]=el.value;show();}
+  if(action==="pick-product")setActive(state.products.find(product=>product.id===el.value));
+  if(action==="pick-scenario")setActive(active,active.scenarios.find(s=>s.id===el.value));
+  if(action==="pick-route"){p.route=Number(el.value);structural();}
+  if(action==="currency"){state.currency=el.value;structural();}
+  if(action==="heat-kind"){heatKind=Number(el.value);heatBounds=null;heatSelection=null;show();}
+  if(action==="heat-metric"){heatMetric=el.value;update();}
+  if(action==="sort-products"){sortBy=el.value;update();}
+  if(action==="filter-status"){statusFilter=el.value;update();}
+});
+document.addEventListener("click",event=>{
+  const btn=event.target.closest("button");
+  if(!btn)return;
+  if(btn.dataset.section){section=btn.dataset.section;show();tell("");return;}
+  if(btn.dataset.product){
+    const product=state.products.find(x=>x.id===btn.dataset.product);
+    setActive(product,product.scenarios.find(s=>s.id===btn.dataset.scenario));return;
+  }
+  const action=btn.dataset.action;
+  if(!action)return;
+  if(action.startsWith("share-")){p.ad.mode="orders";p.ad.share=Number(action.slice(6));structural();return;}
+  if(action.startsWith("cvr-")){p.ad.cvr=Number(action.slice(4));structural();return;}
+  const ops={
+    help:()=>{const note=btn.closest(".field").querySelector(".helptext");note.hidden=!note.hidden;btn.setAttribute("aria-expanded",!note.hidden);},
+    theme:()=>{state.theme=state.theme==="dark"?"light":"dark";structural();},
+    professional:()=>{state.professional=!state.professional;structural();},
+    "new-product":()=>newProduct(),"duplicate-product":()=>newProduct(true),
+    scenario:()=>newScenario(),"create-mode":()=>newScenario(section.toUpperCase()),
+    "open-mode":()=>setActive(active,active.scenarios.find(s=>s.mode===section.toUpperCase())),
+    "delete-product":()=>{
+      if(!confirm("删除这个产品及其全部方案？"))return;
+      state.products=state.products.filter(x=>x!==active);
+      if(!state.products.length)state.products=initial(false).products;
+      setActive(state.products[0]);tell("产品已删除。");
+    },
+    "delete-scenario":()=>{
+      if(active.scenarios.length<=1){tell("每个产品至少保留一个方案。可以直接删除整个商品。");return;}
+      if(confirm("删除当前经营方案？")){
+        active.scenarios=active.scenarios.filter(s=>s!==p);setActive(active);tell("方案已删除。");
+      }
+    },
+    "add-cost":()=>{p.costs.push(E.cost("自定义费用"));structural();},
+    "add-route":()=>{p.routes.push(E.newRoute("自定义线路 "+(p.routes.length+1)));p.route=p.routes.length-1;structural();},
+    "copy-route":()=>{const route=E.copy(p.routes[p.route]);route.name+="（副本）";p.routes.push(route);p.route=p.routes.length-1;structural();},
+    "delete-route":()=>{
+      if(p.routes.length>1&&confirm("删除当前物流方案？")){
+        p.routes.splice(p.route,1);p.route=Math.min(p.route,p.routes.length-1);structural();
+      }
+    },
+    "heat-cell":()=>{
+      heatSelection={kind:Number(btn.dataset.kind),x:Number(btn.dataset.x),y:Number(btn.dataset.y)};
+      if(section!=="heat"){heatKind=heatSelection.kind;heatBounds=null;section="heat";show();}
+      $("heat-detail").innerHTML=heatDetails();
+    },
+    "apply-heat":()=>{
+      const {kind,x,y}=heatSelection;
+      const {current,manual}=heatScenario(kind,x,y);
+      if(manual!==undefined){current.goalOverride=true;current.goalContribution=manual;}
+      active.scenarios[active.scenarios.indexOf(p)]=current;heatSelection=null;show();tell("情景已应用到当前方案。");
+    },
+    backup:()=>download("amazon-profit-backup.json",JSON.stringify(state,null,2),"application/json"),
+    "sample-backup":()=>{
+      const data=initial(), product=data.products[1];data.products.shift();data.active=product.id;data.scenario=product.scenarios[0].id;
+      download("amazon-profit-examples.json",JSON.stringify(data,null,2),"application/json");
+    },
+    csv:()=>csv(false),"csv-selected":()=>csv(true),import:()=>informImport("backup"),
+    "fee-template":()=>download("amazon-fba-custom-fees.json",JSON.stringify({version:1,fees:p.fba.fees},null,2),"application/json"),
+    "fee-import":()=>informImport("fees"),
+    "delete-samples":()=>{cleanSamples();tell("示例产品已移除。");},
+    "reset-scenario":()=>{
+      if(confirm("恢复当前方案的默认参数？")){
+        active.scenarios[active.scenarios.indexOf(p)]=allocate({...E.defaults(),name:p.name,mode:p.mode,scenario:p.scenario},p.id);
+        show();tell("当前方案已恢复默认参数。");
+      }
+    },
+    clear:()=>{
+      if(confirm("清空当前浏览器保存的所有商品及方案？")&&confirm("再次确认清空。完整记录可从 JSON 备份恢复。")){
+        protectedStorage=false;initError="";selected.clear();compareIds={FBM:"",FBA:""};
+        state=initial(false);heatBounds=null;heatSelection=null;show();tell("已清空历史数据，当前为一个空白方案。");
+      }
+    }
+  };
+  ops[action]?.();
+});
+show();
+</script>
+</body>
+</html>
